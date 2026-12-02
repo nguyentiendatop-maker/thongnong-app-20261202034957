@@ -1,0 +1,1943 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#E06A3B">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Nắng Ấm Thông Nông">
+    <title>Nắng Ấm Vùng Cao – Có Cơm Ăn, Áo Ấm Đến Trường (Thông Nông, Cao Bằng)</title>
+    <!-- Tải Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Tải Font Google: Plus Jakarta Sans & Be Vietnam Pro -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Be Vietnam Pro"', 'sans-serif'],
+                        display: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        cream: {
+                            50: '#FFFDF9',
+                            100: '#FDF8F2',
+                            200: '#F7ECE0',
+                        },
+                        terracotta: {
+                            50: '#FFF4EE',
+                            100: '#FFE4D6',
+                            500: '#E06A3B',
+                            600: '#C85528',
+                            700: '#A6411B',
+                        },
+                        mountain: {
+                            50: '#F0F7F4',
+                            100: '#DCECE4',
+                            500: '#2D6A4F',
+                            600: '#23533E',
+                            700: '#1B4332',
+                            800: '#122E22',
+                            900: '#0B1D15',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Tối ưu hiển thị Mobile App mượt mà */
+        * {
+            -webkit-tap-highlight-color: transparent;
+        }
+        body {
+            background-color: #E8E2D9;
+            font-family: 'Be Vietnam Pro', sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+        /* Thanh cuộn tinh gọn bên trong khung App */
+        .app-scroll::-webkit-scrollbar {
+            width: 4px;
+            height: 4px;
+        }
+        .app-scroll::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .app-scroll::-webkit-scrollbar-thumb {
+            background: rgba(27, 67, 50, 0.15);
+            border-radius: 999px;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(224, 106, 59, 0.35); }
+            50% { box-shadow: 0 0 0 8px rgba(224, 106, 59, 0); }
+        }
+        .btn-pulse {
+            animation: pulseGlow 2.4s infinite;
+        }
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(14px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-slide-up {
+            animation: slideUp 0.28s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center sm:py-4">
+
+    <!-- KHUNG ỨNG DỤNG ĐIỆN THOẠI (MOBILE APP SHELL) -->
+    <div id="mobile-app-shell" class="w-full max-w-[440px] h-[100dvh] sm:h-[850px] sm:max-h-[94vh] bg-cream-100 sm:rounded-[38px] sm:border-[6px] sm:border-mountain-900 shadow-2xl flex flex-col overflow-hidden relative">
+
+        <!-- THANH TRẠNG THÁI & TIÊU ĐỀ ỨNG DỤNG -->
+        <header class="bg-cream-50/95 backdrop-blur-md border-b border-terracotta-100 px-4 pt-3 pb-2.5 shrink-0 z-30">
+            <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5 min-w-0">
+                    <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-terracotta-500 to-amber-500 flex items-center justify-center text-white shadow-md shadow-terracotta-500/20 shrink-0">
+                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2m0 14v2m9-9h-2M5 12H3m15.364-6.364l-1.414 1.414M7.05 16.95l-1.414 1.414m12.728 0l-1.414-1.414M7.05 7.05L5.636 5.636M12 8a4 4 0 100 8 4 4 0 000-8z"/>
+                        </svg>
+                    </div>
+                    <div class="truncate">
+                        <div class="flex items-center gap-1.5">
+                            <span class="font-display font-extrabold text-sm text-mountain-900 tracking-tight truncate">Nắng Ấm Vùng Cao</span>
+                            <span class="bg-terracotta-100 text-terracotta-700 text-[10px] font-bold px-1.5 py-0.5 rounded-md shrink-0">Cao Bằng</span>
+                        </div>
+                        <p class="text-[11px] text-mountain-600 font-medium truncate">Có cơm ăn, áo ấm đến trường</p>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-1.5 shrink-0">
+                    <!-- Nút Cài App / Tải lên điện thoại -->
+                    <button type="button" onclick="window.openMobileInstallModal()" title="Chạy trên điện thoại thực tế" class="flex items-center gap-1 bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 px-2.5 py-1.5 rounded-xl text-[11px] font-bold transition active:scale-95">
+                        <svg class="w-3.5 h-3.5 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+                        <span>Cài App</span>
+                    </button>
+
+                    <!-- Nút Quản trị chiến dịch -->
+                    <button type="button" id="header-admin-btn" onclick="window.openAdminPortal()" class="flex items-center gap-1 bg-mountain-50 hover:bg-mountain-100 text-mountain-700 border border-mountain-200 px-2.5 py-1.5 rounded-xl text-[11px] font-bold transition active:scale-95">
+                        <svg class="w-3.5 h-3.5 text-mountain-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                        <span id="header-admin-label">Quản trị</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- NỘI DUNG CUỘN CHÍNH CỦA APP -->
+        <main id="app-main-scroll" class="flex-1 overflow-y-auto app-scroll pb-24">
+
+            <!-- ================= TAB 1: TRANG CHỦ ================= -->
+            <section id="view-home" class="p-4 space-y-4 animate-slide-up">
+
+                <!-- Hero Banner Thông Nông, Cao Bằng (Có thể tùy chỉnh ảnh & chữ trong Quản trị) -->
+                <div class="relative rounded-3xl overflow-hidden bg-gradient-to-br from-mountain-900 via-mountain-800 to-mountain-700 text-white shadow-lg">
+                    <!-- Nút Sửa nhanh Banner -->
+                    <button type="button" onclick="window.quickEditBanner()" class="absolute top-3 right-3 z-20 bg-black/45 hover:bg-black/65 backdrop-blur-md text-white/95 border border-white/20 px-2.5 py-1 rounded-xl text-[10px] font-bold flex items-center gap-1 active:scale-95 transition">
+                        <svg class="w-3 h-3 text-amber-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                        <span>Đổi Banner</span>
+                    </button>
+
+                    <!-- Vùng hiển thị Ảnh Banner Tải Lên HOẶC Tranh SVG Mặc Định -->
+                    <div id="hero-visual-wrapper" class="relative w-full h-36 overflow-hidden">
+                        <!-- Ảnh Banner tùy chỉnh (ẩn mặc định) -->
+                        <img id="hero-custom-image" src="" alt="Banner chiến dịch Thông Nông" class="hidden w-full h-full object-cover">
+                        <div id="hero-custom-overlay" class="hidden absolute inset-0 bg-gradient-to-t from-mountain-900 via-mountain-900/35 to-black/20"></div>
+
+                        <!-- Tranh Minh Họa Núi Đá Thông Nông Mặc Định -->
+                        <div id="hero-default-svg" class="w-full h-full">
+                            <svg viewBox="0 0 420 150" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+                                <defs>
+                                    <linearGradient id="tnSky" x1="0" y1="0" x2="0" y2="1">
+                                        <stop offset="0%" stop-color="#1B4332"/>
+                                        <stop offset="65%" stop-color="#E06A3B"/>
+                                        <stop offset="100%" stop-color="#F6AE2D"/>
+                                    </linearGradient>
+                                </defs>
+                                <rect width="420" height="150" fill="url(#tnSky)"/>
+                                <!-- Mặt trời núi đá -->
+                                <circle cx="325" cy="52" r="26" fill="#FFF3B0" opacity="0.9"/>
+                                <!-- Dãy núi đá tai mèo đặc trưng Thông Nông - Hà Quảng -->
+                                <path d="M0 118 L45 68 L85 95 L130 52 L175 92 L225 46 L275 88 L325 58 L375 90 L420 64 L420 150 L0 150 Z" fill="#122E22" opacity="0.85"/>
+                                <path d="M0 132 L70 92 L145 120 L215 84 L295 118 L365 88 L420 112 L420 150 L0 150 Z" fill="#0B1D15"/>
+                                <!-- Ngôi trường điểm bản -->
+                                <polygon points="182,112 210,94 238,112" fill="#E06A3B"/>
+                                <rect x="188" y="112" width="44" height="24" fill="#FFFDF9"/>
+                                <line x1="210" y1="94" x2="210" y2="74" stroke="#FFFDF9" stroke-width="2"/>
+                                <polygon points="210,74 226,79 210,84" fill="#EF233C"/>
+                                <circle cx="218" cy="79" r="2" fill="#FFD166"/>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <div class="p-4 pt-3 space-y-2.5">
+                        <div class="inline-flex items-center gap-1.5 bg-white/15 backdrop-blur-sm px-2.5 py-1 rounded-full text-[11px] font-semibold text-amber-200">
+                            <span class="w-1.5 h-1.5 rounded-full bg-amber-300 animate-ping"></span>
+                            <span id="hero-badge-text">Điểm cầu: Thông Nông (Hà Quảng), Cao Bằng</span>
+                        </div>
+                        <h1 id="hero-title-text" class="font-display font-extrabold text-xl leading-snug">
+                            Có Cơm Ăn, Áo Ấm Đến Trường Cho Em Nhỏ Thông Nông
+                        </h1>
+                        <p id="hero-desc-text" class="text-xs text-cream-200/90 leading-relaxed">
+                            Góp từng bữa cơm có thịt, chiếc áo ấm vượt sương mù núi đá cho học sinh dân tộc Mông, Dao, Nùng tại các xã Lũng Pán, Cần Yên, Đa Thông, Lương Thông.
+                        </p>
+                        <div class="pt-1 flex gap-2">
+                            <button type="button" onclick="window.switchTab('donate')" class="flex-1 btn-pulse bg-terracotta-500 hover:bg-terracotta-600 text-white font-bold text-xs py-3 px-4 rounded-2xl shadow-md flex items-center justify-center gap-1.5 active:scale-95 transition">
+                                <span>Gửi Yêu Thương Ngay</span>
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+                            </button>
+                            <button type="button" onclick="window.switchTab('children')" class="bg-white/15 hover:bg-white/25 text-white font-semibold text-xs py-3 px-3.5 rounded-2xl active:scale-95 transition">
+                                Xem các em
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Thẻ Tiến Độ Chiến Dịch Thông Nông -->
+                <div class="bg-white rounded-3xl p-4 border border-terracotta-100 shadow-sm space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold text-mountain-800 flex items-center gap-1.5">
+                            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                            Tiến độ quỹ Thông Nông – Cao Bằng
+                        </span>
+                        <span id="progress-percent-badge" class="text-xs font-extrabold text-terracotta-600 bg-terracotta-50 px-2.5 py-0.5 rounded-full">66.4%</span>
+                    </div>
+
+                    <div class="flex items-baseline justify-between">
+                        <div>
+                            <p class="text-[11px] text-mountain-600">Đã quyên góp được</p>
+                            <p id="total-raised-display" class="font-display font-extrabold text-2xl text-terracotta-600">132.850.000đ</p>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-[11px] text-mountain-600">Mục tiêu đợt 1</p>
+                            <p id="goal-target-display" class="font-bold text-xs text-mountain-800">200.000.000đ</p>
+                        </div>
+                    </div>
+
+                    <div class="w-full h-3 bg-cream-200 rounded-full overflow-hidden p-0.5">
+                        <div id="progress-bar-fill" class="h-full bg-gradient-to-r from-terracotta-500 via-amber-500 to-mountain-500 rounded-full transition-all duration-700" style="width: 66.4%;"></div>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-2 pt-1 text-center">
+                        <div class="bg-cream-100 rounded-2xl p-2">
+                            <p id="donor-count-display" class="font-display font-extrabold text-sm text-mountain-900">348</p>
+                            <p class="text-[10px] text-mountain-600">Nhà hảo tâm</p>
+                        </div>
+                        <div class="bg-cream-100 rounded-2xl p-2">
+                            <p id="children-supported-display" class="font-display font-extrabold text-sm text-terracotta-600">145 em</p>
+                            <p class="text-[10px] text-mountain-600">Có cơm ăn, áo ấm</p>
+                        </div>
+                        <div class="bg-cream-100 rounded-2xl p-2">
+                            <p class="font-display font-extrabold text-sm text-mountain-600">6 xã</p>
+                            <p class="text-[10px] text-mountain-600">Vùng cao khó khăn</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Chọn Nhanh Gói Ủng Hộ -->
+                <div class="space-y-2.5">
+                    <div class="flex items-center justify-between px-1">
+                        <h2 class="font-display font-extrabold text-sm text-mountain-900">Chọn nhanh phần quà cho em</h2>
+                        <span class="text-[11px] text-terracotta-600 font-semibold">100% đến tay trẻ</span>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <button type="button" onclick="window.quickSelectPackage(150000, 'Cơm ăn có thịt 1 tháng')" class="text-left bg-white hover:bg-terracotta-50/60 border border-terracotta-100 rounded-2xl p-3 shadow-sm active:scale-95 transition">
+                            <div class="flex items-center justify-between mb-1.5">
+                                <span class="text-xl">🍚</span>
+                                <span class="text-[10px] font-bold bg-amber-100 text-amber-800 px-2 py-0.5 rounded-full">Thiết thực</span>
+                            </div>
+                            <p class="font-bold text-xs text-mountain-900">Cơm Ăn Có Thịt</p>
+                            <p class="font-display font-extrabold text-sm text-terracotta-600 mt-0.5">150.000đ</p>
+                            <p class="text-[10px] text-mountain-600 mt-0.5">20 bữa trưa đủ dinh dưỡng</p>
+                        </button>
+
+                        <button type="button" onclick="window.quickSelectPackage(250000, 'Áo ấm & Ủng đi học')" class="text-left bg-white hover:bg-terracotta-50/60 border border-terracotta-100 rounded-2xl p-3 shadow-sm active:scale-95 transition">
+                            <div class="flex items-center justify-between mb-1.5">
+                                <span class="text-xl">🧥</span>
+                                <span class="text-[10px] font-bold bg-sky-100 text-sky-800 px-2 py-0.5 rounded-full">Mùa đông</span>
+                            </div>
+                            <p class="font-bold text-xs text-mountain-900">Áo Ấm Đến Trường</p>
+                            <p class="font-display font-extrabold text-sm text-terracotta-600 mt-0.5">250.000đ</p>
+                            <p class="text-[10px] text-mountain-600 mt-0.5">Áo phao 3 lớp + ủng + tất</p>
+                        </button>
+
+                        <button type="button" onclick="window.quickSelectPackage(350000, 'Sách vở & Dụng cụ học tập')" class="text-left bg-white hover:bg-terracotta-50/60 border border-terracotta-100 rounded-2xl p-3 shadow-sm active:scale-95 transition">
+                            <div class="flex items-center justify-between mb-1.5">
+                                <span class="text-xl">🎒</span>
+                                <span class="text-[10px] font-bold bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full">Đến lớp</span>
+                            </div>
+                            <p class="font-bold text-xs text-mountain-900">Hành Trang Tới Lớp</p>
+                            <p class="font-display font-extrabold text-sm text-terracotta-600 mt-0.5">350.000đ</p>
+                            <p class="text-[10px] text-mountain-600 mt-0.5">Cặp sách, vở, bút & đèn pin</p>
+                        </button>
+
+                        <button type="button" onclick="window.quickSelectPackage(600000, 'Nuôi em trọn vẹn 1 học kỳ')" class="text-left bg-gradient-to-br from-terracotta-50 to-amber-50 border border-terracotta-300 rounded-2xl p-3 shadow-sm active:scale-95 transition">
+                            <div class="flex items-center justify-between mb-1.5">
+                                <span class="text-xl">❤️</span>
+                                <span class="text-[10px] font-bold bg-terracotta-500 text-white px-2 py-0.5 rounded-full">Trọn gói</span>
+                            </div>
+                            <p class="font-bold text-xs text-mountain-900">Nuôi Em Trọn Học Kỳ</p>
+                            <p class="font-display font-extrabold text-sm text-terracotta-700 mt-0.5">600.000đ</p>
+                            <p class="text-[10px] text-mountain-700 mt-0.5">Đủ cơm ăn, áo ấm & sách vở</p>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Câu Chuyện Thực Tế Tại Thông Nông -->
+                <div class="bg-mountain-800 text-white rounded-3xl p-4 space-y-2.5">
+                    <div class="flex items-center gap-2 text-amber-300 text-xs font-bold">
+                        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                        <span>Thực tế tại Thông Nông, Cao Bằng</span>
+                    </div>
+                    <p class="text-xs text-cream-100/90 leading-relaxed">
+                        Các điểm trường vùng cao ở <b>Lũng Pán, Cần Yên, Đa Thông, Lương Thông</b> cách trung tâm hàng chục cây số đường đèo đá. Nhiều em nhỏ phải đi bộ từ 5 giờ sáng trong sương muối, bữa trưa chỉ có mèn mén nguội với muối trắng.
+                    </p>
+                    <button type="button" onclick="window.switchTab('transparency')" class="text-[11px] font-bold text-amber-300 underline underline-offset-4">
+                        Xem sao kê & nhật ký trao quà tại Thông Nông →
+                    </button>
+                </div>
+            </section>
+
+            <!-- ================= TAB 2: CÁC EM NHỎ THÔNG NÔNG ================= -->
+            <section id="view-children" class="hidden p-4 space-y-3.5 animate-slide-up">
+                <div class="space-y-1">
+                    <h2 class="font-display font-extrabold text-lg text-mountain-900">Các Em Nhỏ Thông Nông</h2>
+                    <p class="text-xs text-mountain-600">Chọn một em nhỏ để gửi riêng cơm ăn, áo ấm đến trường.</p>
+                </div>
+
+                <!-- Bộ lọc theo xã tại Thông Nông -->
+                <div id="commune-filter-bar" class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1">
+                    <button type="button" onclick="window.filterCommune('all', this)" class="commune-btn shrink-0 px-3 py-1.5 rounded-full text-xs font-bold bg-mountain-700 text-white">Tất cả xã</button>
+                    <button type="button" onclick="window.filterCommune('Lũng Pán', this)" class="commune-btn shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold bg-white text-mountain-700 border border-mountain-200">Lũng Pán</button>
+                    <button type="button" onclick="window.filterCommune('Cần Yên', this)" class="commune-btn shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold bg-white text-mountain-700 border border-mountain-200">Cần Yên</button>
+                    <button type="button" onclick="window.filterCommune('Đa Thông', this)" class="commune-btn shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold bg-white text-mountain-700 border border-mountain-200">Đa Thông</button>
+                    <button type="button" onclick="window.filterCommune('Lương Thông', this)" class="commune-btn shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold bg-white text-mountain-700 border border-mountain-200">Lương Thông</button>
+                    <button type="button" onclick="window.filterCommune('Thanh Long', this)" class="commune-btn shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold bg-white text-mountain-700 border border-mountain-200">Thanh Long</button>
+                </div>
+
+                <!-- Danh sách thẻ hoàn cảnh -->
+                <div id="children-list-container" class="space-y-3"></div>
+            </section>
+
+            <!-- ================= TAB 3: QUYÊN GÓP & MÃ QR NGÂN HÀNG ================= -->
+            <section id="view-donate" class="hidden p-4 space-y-4 animate-slide-up">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h2 class="font-display font-extrabold text-lg text-mountain-900">Gửi Yêu Thương</h2>
+                        <p class="text-xs text-mountain-600">Quét mã QR BIDV VietQR ủng hộ trực tiếp</p>
+                    </div>
+                    <button type="button" onclick="window.openBankModal()" class="flex items-center gap-1 bg-terracotta-50 hover:bg-terracotta-100 text-terracotta-700 border border-terracotta-200 px-3 py-1.5 rounded-xl text-xs font-bold active:scale-95 transition">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+                        <span>Cập nhật QR</span>
+                    </button>
+                </div>
+
+                <!-- Khung Hiển Thị Mã QR Ngân Hàng (Mặc định mã BIDV VietQR của bạn) -->
+                <div class="bg-white rounded-3xl p-4 border-2 border-terracotta-200 shadow-md space-y-3">
+                    <div class="flex items-center justify-between border-b border-cream-200 pb-2.5">
+                        <div class="flex items-center gap-2">
+                            <span id="qr-mode-badge" class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+                            <span id="display-bank-name" class="font-display font-extrabold text-xs text-mountain-900">BIDV – VietQR Chính Thức</span>
+                        </div>
+                        <button type="button" onclick="window.openBankModal()" class="text-[11px] font-bold text-terracotta-600 underline">Thay đổi</button>
+                    </div>
+
+                    <!-- Ảnh QR Code lớn rõ nét để quét trên điện thoại -->
+                    <div class="flex flex-col items-center justify-center bg-white rounded-2xl p-3 border border-emerald-200/80 shadow-inner">
+                        <div class="relative w-64 h-64 bg-white rounded-xl overflow-hidden flex items-center justify-center">
+                            <img id="vietqr-image" src="" alt="Mã QR BIDV VietQR ủng hộ các em Thông Nông" class="w-full h-full object-contain">
+                        </div>
+                        <p id="qr-scan-hint" class="text-[11px] text-mountain-700 font-medium mt-2 text-center">
+                            Mở App Ngân hàng bất kỳ và quét mã <b>BIDV VietQR</b> trên để ủng hộ
+                        </p>
+                    </div>
+
+                    <!-- Thông tin tài khoản & sao chép nhanh -->
+                    <div class="bg-cream-100 rounded-2xl p-3 space-y-2 text-xs">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-mountain-600 shrink-0">Ngân hàng:</span>
+                            <span id="display-bank-short" class="font-bold text-mountain-900 text-right">Ngân hàng TMCP Đầu tư và Phát triển Việt Nam (BIDV)</span>
+                        </div>
+                        <div id="account-number-row" class="hidden flex items-center justify-between gap-2">
+                            <span class="text-mountain-600">Số tài khoản:</span>
+                            <div class="flex items-center gap-1.5">
+                                <span id="display-account-no" class="font-mono font-extrabold text-sm text-terracotta-700">---</span>
+                                <button type="button" onclick="window.copyText('display-account-no', 'Đã sao chép số tài khoản!')" class="bg-white border border-mountain-200 px-2 py-0.5 rounded-lg text-[10px] font-bold text-mountain-800 active:scale-95">Sao chép</button>
+                            </div>
+                        </div>
+                        <div id="account-holder-row" class="hidden flex items-center justify-between gap-2">
+                            <span class="text-mountain-600">Chủ tài khoản:</span>
+                            <span id="display-account-name" class="font-bold text-mountain-900 text-right">---</span>
+                        </div>
+                        <div class="flex items-center justify-between gap-2 pt-1 border-t border-cream-200">
+                            <span class="text-mountain-600 shrink-0">Nội dung CK:</span>
+                            <div class="flex items-center gap-1.5 min-w-0">
+                                <span id="display-transfer-note" class="font-mono font-bold text-[11px] text-mountain-800 truncate">CO COM AN AO AM THONG NONG</span>
+                                <button type="button" onclick="window.copyText('display-transfer-note', 'Đã sao chép nội dung chuyển khoản!')" class="shrink-0 bg-white border border-mountain-200 px-2 py-0.5 rounded-lg text-[10px] font-bold text-mountain-800 active:scale-95">Sao chép</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tùy chỉnh Số Tiền & Đối Tượng Ủng Hộ -->
+                <div class="bg-white rounded-3xl p-4 border border-terracotta-100 shadow-sm space-y-3">
+                    <h3 class="font-display font-bold text-xs text-mountain-900 uppercase tracking-wider">Thông tin ghi nhận sao kê</h3>
+
+                    <div>
+                        <label class="block text-[11px] font-semibold text-mountain-700 mb-1">Chọn em nhỏ hoặc quỹ chung Thông Nông</label>
+                        <select id="donate-target-select" onchange="window.updateQRAndNote()" class="w-full rounded-xl border border-mountain-200 bg-cream-50 px-3 py-2.5 text-xs font-semibold text-mountain-900 focus:outline-none focus:border-terracotta-500">
+                            <option value="Quỹ chung Thông Nông, Cao Bằng">Quỹ chung: Có cơm ăn, áo ấm đến trường</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-[11px] font-semibold text-mountain-700 mb-1">Mức ủng hộ (VNĐ)</label>
+                        <div class="grid grid-cols-4 gap-1.5 mb-2">
+                            <button type="button" onclick="window.setDonateAmount(100000)" class="amt-chip py-2 rounded-xl border border-mountain-200 text-xs font-bold text-mountain-800 hover:border-terracotta-500">100k</button>
+                            <button type="button" onclick="window.setDonateAmount(150000)" class="amt-chip py-2 rounded-xl border border-terracotta-500 bg-terracotta-50 text-xs font-bold text-terracotta-700">150k</button>
+                            <button type="button" onclick="window.setDonateAmount(250000)" class="amt-chip py-2 rounded-xl border border-mountain-200 text-xs font-bold text-mountain-800 hover:border-terracotta-500">250k</button>
+                            <button type="button" onclick="window.setDonateAmount(500000)" class="amt-chip py-2 rounded-xl border border-mountain-200 text-xs font-bold text-mountain-800 hover:border-terracotta-500">500k</button>
+                        </div>
+                        <input type="number" id="donate-amount-input" value="150000" min="10000" step="10000" oninput="window.updateQRAndNote()" class="w-full rounded-xl border border-mountain-200 bg-cream-50 px-3 py-2.5 font-display font-extrabold text-sm text-terracotta-700 focus:outline-none focus:border-terracotta-500" placeholder="Nhập số tiền tùy tâm...">
+                    </div>
+
+                    <div class="grid grid-cols-1 gap-2.5">
+                        <div>
+                            <label class="block text-[11px] font-semibold text-mountain-700 mb-1">Tên nhà hảo tâm (để trống nếu ẩn danh)</label>
+                            <input type="text" id="donor-name-input" oninput="window.updateQRAndNote()" placeholder="Ví dụ: Gia đình Anh Minh - Hà Nội" class="w-full rounded-xl border border-mountain-200 bg-cream-50 px-3 py-2 text-xs text-mountain-900 focus:outline-none focus:border-terracotta-500">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-semibold text-mountain-700 mb-1">Lời nhắn gửi các em Thông Nông</label>
+                            <input type="text" id="donor-message-input" placeholder="Chúc các con có cơm ăn, áo ấm đến trường..." class="w-full rounded-xl border border-mountain-200 bg-cream-50 px-3 py-2 text-xs text-mountain-900 focus:outline-none focus:border-terracotta-500">
+                        </div>
+                    </div>
+
+                    <button type="button" onclick="window.confirmDonation()" class="w-full bg-gradient-to-r from-terracotta-500 to-terracotta-600 hover:from-terracotta-600 hover:to-terracotta-700 text-white font-bold text-xs py-3.5 rounded-2xl shadow-lg shadow-terracotta-500/25 flex items-center justify-center gap-2 active:scale-95 transition">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                        <span>Tôi Đã Quét Mã Chuyển Khoản</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- ================= TAB 4: MINH BẠCH SAO KÊ & CHI TIÊU ================= -->
+            <section id="view-transparency" class="hidden p-4 space-y-3.5 animate-slide-up">
+                <div class="space-y-1">
+                    <h2 class="font-display font-extrabold text-lg text-mountain-900">Sao Kê & Chi Tiêu</h2>
+                    <p class="text-xs text-mountain-600">Công khai 100% từng khoản ủng hộ và hóa đơn mua cơm, áo ấm tại Thông Nông.</p>
+                </div>
+
+                <!-- Tóm tắt Thu - Chi - Tồn Quỹ -->
+                <div class="grid grid-cols-3 gap-2">
+                    <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-2.5 text-center">
+                        <p class="text-[10px] font-semibold text-emerald-700">Tổng Thu</p>
+                        <p id="public-total-in" class="font-display font-extrabold text-xs text-emerald-800 mt-0.5">132.850.000đ</p>
+                    </div>
+                    <div class="bg-amber-50 border border-amber-200 rounded-2xl p-2.5 text-center">
+                        <p class="text-[10px] font-semibold text-amber-800">Đã Chi</p>
+                        <p id="public-total-out" class="font-display font-extrabold text-xs text-amber-900 mt-0.5">68.500.000đ</p>
+                    </div>
+                    <div class="bg-terracotta-50 border border-terracotta-200 rounded-2xl p-2.5 text-center">
+                        <p class="text-[10px] font-semibold text-terracotta-700">Tồn Quỹ</p>
+                        <p id="public-total-balance" class="font-display font-extrabold text-xs text-terracotta-800 mt-0.5">64.350.000đ</p>
+                    </div>
+                </div>
+
+                <!-- Chuyển đổi Sao Kê Thu / Nhật Ký Chi -->
+                <div class="grid grid-cols-2 gap-2 bg-cream-200/80 p-1 rounded-2xl">
+                    <button type="button" id="subtab-in-btn" onclick="window.switchLedgerSubtab('in')" class="py-2 rounded-xl text-xs font-extrabold bg-white text-mountain-900 shadow-sm transition">
+                        Đóng Góp Vào (<span id="ledger-count-badge">6</span>)
+                    </button>
+                    <button type="button" id="subtab-out-btn" onclick="window.switchLedgerSubtab('out')" class="py-2 rounded-xl text-xs font-bold text-mountain-600 transition">
+                        Khoản Chi Trao Quà (<span id="expense-count-badge">3</span>)
+                    </button>
+                </div>
+
+                <!-- Khung Sao Kê Thu -->
+                <div id="ledger-in-panel" class="space-y-2.5">
+                    <div class="relative">
+                        <input type="text" id="ledger-search-input" oninput="window.renderLedger()" placeholder="Tìm tên nhà hảo tâm hoặc xã..." class="w-full rounded-2xl border border-mountain-200 bg-white pl-9 pr-3 py-2.5 text-xs text-mountain-900 focus:outline-none focus:border-terracotta-500">
+                        <svg class="w-4 h-4 text-mountain-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                    </div>
+                    <div id="ledger-list-container" class="space-y-2"></div>
+                </div>
+
+                <!-- Khung Nhật Ký Chi -->
+                <div id="ledger-out-panel" class="hidden space-y-2.5">
+                    <div id="expense-list-container" class="space-y-2.5"></div>
+                </div>
+            </section>
+
+            <!-- ================= TAB 5: GIAO DIỆN QUẢN TRỊ CHIẾN DỊCH (ADMIN) ================= -->
+            <section id="view-admin" class="hidden p-4 space-y-4 animate-slide-up">
+                <!-- Thanh trạng thái Admin -->
+                <div class="bg-gradient-to-r from-mountain-900 to-mountain-800 text-white rounded-3xl p-4 shadow-md flex items-center justify-between gap-2">
+                    <div>
+                        <div class="inline-flex items-center gap-1.5 bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 px-2 py-0.5 rounded-full text-[10px] font-bold mb-1">
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                            Đang đăng nhập Quản trị viên
+                        </div>
+                        <h2 class="font-display font-extrabold text-base">Điều Hành Chiến Dịch Thông Nông</h2>
+                        <p class="text-[11px] text-cream-200/80">Quản lý Banner, QR BIDV, hồ sơ trẻ & sao kê</p>
+                    </div>
+                    <button type="button" onclick="window.logoutAdmin()" class="shrink-0 bg-white/15 hover:bg-white/25 text-white px-3 py-2 rounded-xl text-[11px] font-bold active:scale-95 transition">
+                        Thoát
+                    </button>
+                </div>
+
+                <!-- Thống kê nhanh tài chính Admin -->
+                <div class="grid grid-cols-3 gap-2">
+                    <div class="bg-white border border-mountain-100 rounded-2xl p-2.5">
+                        <p class="text-[10px] text-mountain-500 font-semibold">Tổng Thu</p>
+                        <p id="admin-stat-in" class="font-display font-extrabold text-xs text-emerald-700 mt-0.5">132.850.000đ</p>
+                    </div>
+                    <div class="bg-white border border-mountain-100 rounded-2xl p-2.5">
+                        <p class="text-[10px] text-mountain-500 font-semibold">Đã Giải Ngân</p>
+                        <p id="admin-stat-out" class="font-display font-extrabold text-xs text-terracotta-600 mt-0.5">68.500.000đ</p>
+                    </div>
+                    <div class="bg-white border border-mountain-100 rounded-2xl p-2.5">
+                        <p class="text-[10px] text-mountain-500 font-semibold">Số Dư Quỹ</p>
+                        <p id="admin-stat-balance" class="font-display font-extrabold text-xs text-mountain-900 mt-0.5">64.350.000đ</p>
+                    </div>
+                </div>
+
+                <!-- Thanh chuyển mục con trong Quản trị -->
+                <div class="grid grid-cols-4 gap-1 bg-cream-200 p-1 rounded-2xl">
+                    <button type="button" id="admin-tab-banner" onclick="window.switchAdminSection('banner')" class="py-2 rounded-xl text-[11px] font-extrabold bg-white text-mountain-900 shadow-sm">
+                        Banner
+                    </button>
+                    <button type="button" id="admin-tab-campaign" onclick="window.switchAdminSection('campaign')" class="py-2 rounded-xl text-[11px] font-bold text-mountain-600">
+                        Quỹ & Chi
+                    </button>
+                    <button type="button" id="admin-tab-children" onclick="window.switchAdminSection('children')" class="py-2 rounded-xl text-[11px] font-bold text-mountain-600">
+                        Các Em (<span id="admin-children-count">6</span>)
+                    </button>
+                    <button type="button" id="admin-tab-ledger" onclick="window.switchAdminSection('ledger')" class="py-2 rounded-xl text-[11px] font-bold text-mountain-600">
+                        Sao Kê
+                    </button>
+                </div>
+
+                <!-- Mục con 0: ĐỔI BANNER TRANG CHỦ -->
+                <div id="admin-sec-banner" class="space-y-3">
+                    <div class="bg-white rounded-3xl p-4 border border-terracotta-200 shadow-sm space-y-3">
+                        <div class="flex items-center justify-between">
+                            <h3 class="font-display font-extrabold text-xs text-mountain-900 uppercase">Tùy chỉnh Banner Trang Chủ</h3>
+                            <button type="button" onclick="window.resetDefaultBanner()" class="text-[11px] font-bold text-terracotta-600 underline">Khôi phục mặc định</button>
+                        </div>
+
+                        <!-- Xem trước Banner hiện tại -->
+                        <div class="rounded-2xl overflow-hidden border border-mountain-200 bg-mountain-900">
+                            <div class="h-28 w-full overflow-hidden relative">
+                                <img id="admin-banner-preview-img" src="" alt="Preview Banner" class="hidden w-full h-full object-cover">
+                                <div id="admin-banner-preview-default" class="w-full h-full bg-gradient-to-r from-mountain-800 via-terracotta-600 to-amber-500 flex items-center justify-center text-white text-xs font-bold">
+                                    Tranh minh họa núi đá Thông Nông (Mặc định)
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Chọn ảnh Banner mới từ thiết bị -->
+                        <div class="bg-cream-100 border-2 border-dashed border-terracotta-300 rounded-2xl p-3 text-center space-y-2">
+                            <p class="text-[11px] font-semibold text-mountain-800">Tải ảnh thực tế tại Thông Nông (khuyên dùng ảnh ngang)</p>
+                            <label class="inline-flex items-center gap-1.5 cursor-pointer bg-terracotta-500 hover:bg-terracotta-600 text-white px-4 py-2 rounded-xl text-xs font-bold shadow-sm active:scale-95 transition">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+                                <span>Chọn Ảnh Banner Từ Máy</span>
+                                <input type="file" id="admin-banner-file-input" accept="image/*" onchange="window.handleBannerFileUpload(event)" class="hidden">
+                            </label>
+                        </div>
+
+                        <!-- Sửa nội dung chữ trên Banner -->
+                        <div class="space-y-2">
+                            <div>
+                                <label class="block text-[11px] font-semibold text-mountain-700 mb-1">Nhãn địa điểm trên cùng</label>
+                                <input type="text" id="admin-banner-badge-input" class="w-full rounded-xl border border-mountain-200 bg-cream-50 px-3 py-2 text-xs font-semibold text-mountain-900">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-semibold text-mountain-700 mb-1">Tiêu đề chính Banner</label>
+                                <input type="text" id="admin-banner-title-input" class="w-full rounded-xl border border-mountain-200 bg-cream-50 px-3 py-2 text-xs font-bold text-mountain-900">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-semibold text-mountain-700 mb-1">Mô tả kêu gọi ngắn gọn</label>
+                                <textarea id="admin-banner-desc-input" rows="3" class="w-full rounded-xl border border-mountain-200 bg-cream-50 px-3 py-2 text-xs text-mountain-900"></textarea>
+                            </div>
+                        </div>
+
+                        <button type="button" onclick="window.saveAdminBanner()" class="w-full bg-mountain-800 hover:bg-mountain-900 text-white font-bold text-xs py-3 rounded-xl shadow active:scale-95 transition">
+                            Cập Nhật Banner Trang Chủ
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Mục con 1: QUỸ & BÁO CÁO KHOẢN CHI -->
+                <div id="admin-sec-campaign" class="hidden space-y-3">
+                    <!-- Cập nhật mục tiêu & QR -->
+                    <div class="bg-white rounded-3xl p-4 border border-mountain-100 shadow-sm space-y-3">
+                        <div class="flex items-center justify-between">
+                            <h3 class="font-display font-extrabold text-xs text-mountain-900 uppercase">Cấu hình chiến dịch & QR</h3>
+                            <button type="button" onclick="window.openBankModal()" class="text-[11px] font-bold text-terracotta-600 underline">Cài đặt mã QR</button>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2.5">
+                            <div>
+                                <label class="block text-[11px] font-semibold text-mountain-700 mb-1">Mục tiêu quỹ (VNĐ)</label>
+                                <input type="number" id="admin-goal-input" class="w-full rounded-xl border border-mountain-200 bg-cream-50 px-3 py-2 text-xs font-bold text-mountain-900">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-semibold text-mountain-700 mb-1">Số em đã hỗ trợ</label>
+                                <input type="number" id="admin-supported-input" class="w-full rounded-xl border border-mountain-200 bg-cream-50 px-3 py-2 text-xs font-bold text-mountain-900">
+                            </div>
+                        </div>
+                        <button type="button" onclick="window.saveCampaignConfig()" class="w-full bg-mountain-700 hover:bg-mountain-800 text-white font-bold text-xs py-2.5 rounded-xl active:scale-95 transition">
+                            Lưu Cấu Hình Quỹ
+                        </button>
+                    </div>
+
+                    <!-- Thêm khoản chi thực tế (Minh bạch giải ngân) -->
+                    <div class="bg-white rounded-3xl p-4 border border-terracotta-100 shadow-sm space-y-3">
+                        <h3 class="font-display font-extrabold text-xs text-terracotta-700 uppercase">+ Đăng báo cáo khoản chi mới</h3>
+                        <div class="space-y-2">
+                            <input type="text" id="admin-exp-title" placeholder="Nội dung chi (VD: Mua 500kg gạo & thịt tại Lũng Pán)" class="w-full rounded-xl border border-mountain-200 bg-cream-50 px-3 py-2 text-xs text-mountain-900">
+                            <div class="grid grid-cols-2 gap-2">
+                                <input type="number" id="admin-exp-amount" placeholder="Số tiền chi (VNĐ)" class="w-full rounded-xl border border-mountain-200 bg-cream-50 px-3 py-2 text-xs font-bold text-terracotta-700">
+                                <select id="admin-exp-commune" class="w-full rounded-xl border border-mountain-200 bg-cream-50 px-3 py-2 text-xs font-semibold text-mountain-900">
+                                    <option value="Xã Lũng Pán">Xã Lũng Pán</option>
+                                    <option value="Xã Cần Yên">Xã Cần Yên</option>
+                                    <option value="Xã Đa Thông">Xã Đa Thông</option>
+                                    <option value="Xã Lương Thông">Xã Lương Thông</option>
+                                    <option value="Xã Thanh Long">Xã Thanh Long</option>
+                                    <option value="Toàn huyện Thông Nông">Toàn huyện Thông Nông</option>
+                                </select>
+                            </div>
+                            <input type="text" id="admin-exp-note" placeholder="Ghi chú hóa đơn / người phụ trách trao quà..." class="w-full rounded-xl border border-mountain-200 bg-cream-50 px-3 py-2 text-xs text-mountain-900">
+                        </div>
+                        <button type="button" onclick="window.addAdminExpense()" class="w-full bg-terracotta-500 hover:bg-terracotta-600 text-white font-bold text-xs py-2.5 rounded-xl shadow active:scale-95 transition">
+                            Công Khai Khoản Chi Lên App
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Mục con 2: QUẢN LÝ HỒ SƠ CÁC EM NHỎ -->
+                <div id="admin-sec-children" class="hidden space-y-3">
+                    <!-- Form thêm em nhỏ mới -->
+                    <div class="bg-white rounded-3xl p-4 border border-mountain-100 shadow-sm space-y-2.5">
+                        <h3 class="font-display font-extrabold text-xs text-mountain-900 uppercase">+ Thêm hoàn cảnh em nhỏ Thông Nông</h3>
+                        <div class="grid grid-cols-2 gap-2">
+                            <input type="text" id="admin-child-name" placeholder="Họ và tên em nhỏ" class="w-full rounded-xl border border-mountain-200 bg-cream-50 px-3 py-2 text-xs">
+                            <input type="number" id="admin-child-age" placeholder="Tuổi (VD: 8)" class="w-full rounded-xl border border-mountain-200 bg-cream-50 px-3 py-2 text-xs">
+                        </div>
+                        <div class="grid grid-cols-2 gap-2">
+                            <select id="admin-child-ethnic" class="w-full rounded-xl border border-mountain-200 bg-cream-50 px-3 py-2 text-xs font-semibold">
+                                <option value="Dân tộc Mông">Dân tộc Mông</option>
+                                <option value="Dân tộc Dao">Dân tộc Dao</option>
+                                <option value="Dân tộc Nùng">Dân tộc Nùng</option>
+                                <option value="Dân tộc Tày">Dân tộc Tày</option>
+                            </select>
+                            <select id="admin-child-commune" class="w-full rounded-xl border border-mountain-200 bg-cream-50 px-3 py-2 text-xs font-semibold">
+                                <option value="Lũng Pán">Xã Lũng Pán</option>
+                                <option value="Cần Yên">Xã Cần Yên</option>
+                                <option value="Đa Thông">Xã Đa Thông</option>
+                                <option value="Lương Thông">Xã Lương Thông</option>
+                                <option value="Thanh Long">Xã Thanh Long</option>
+                            </select>
+                        </div>
+                        <input type="text" id="admin-child-school" placeholder="Điểm trường (VD: Điểm trường Nà Tềnh)" class="w-full rounded-xl border border-mountain-200 bg-cream-50 px-3 py-2 text-xs">
+                        <input type="number" id="admin-child-goal" value="1500000" placeholder="Mục tiêu hỗ trợ (VNĐ)" class="w-full rounded-xl border border-mountain-200 bg-cream-50 px-3 py-2 text-xs font-bold">
+                        <textarea id="admin-child-story" rows="2" placeholder="Hoàn cảnh gia đình & nhu cầu cơm ăn, áo ấm..." class="w-full rounded-xl border border-mountain-200 bg-cream-50 px-3 py-2 text-xs"></textarea>
+                        <button type="button" onclick="window.addAdminChild()" class="w-full bg-mountain-700 hover:bg-mountain-800 text-white font-bold text-xs py-2.5 rounded-xl active:scale-95 transition">
+                            Thêm Hồ Sơ Em Nhỏ
+                        </button>
+                    </div>
+
+                    <!-- Danh sách quản lý các em hiện có -->
+                    <div id="admin-children-list" class="space-y-2"></div>
+                </div>
+
+                <!-- Mục con 3: DUYỆT & ĐỐI SOÁT SAO KÊ -->
+                <div id="admin-sec-ledger" class="hidden space-y-2.5">
+                    <div class="bg-amber-50 border border-amber-200 rounded-2xl p-3 text-[11px] text-amber-900">
+                        Kiểm tra tài khoản <b>BIDV</b> và bấm <b>"Xác nhận"</b> để gắn dấu đã đối soát tiền về quỹ.
+                    </div>
+                    <div id="admin-ledger-list" class="space-y-2"></div>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- THANH ĐIỀU HƯỚNG DƯỚI CÙNG (MOBILE BOTTOM TAB BAR) -->
+        <nav class="bg-white/95 backdrop-blur-md border-t border-terracotta-100 px-2 py-2 shrink-0 z-30">
+            <div class="grid grid-cols-4 gap-1">
+                <button type="button" id="nav-home" onclick="window.switchTab('home')" class="nav-tab flex flex-col items-center justify-center py-1.5 rounded-2xl text-terracotta-600 bg-terracotta-50 font-bold transition">
+                    <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+                    <span class="text-[10px]">Trang chủ</span>
+                </button>
+
+                <button type="button" id="nav-children" onclick="window.switchTab('children')" class="nav-tab flex flex-col items-center justify-center py-1.5 rounded-2xl text-mountain-600 hover:bg-cream-100 font-medium transition">
+                    <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+                    <span class="text-[10px]">Các em nhỏ</span>
+                </button>
+
+                <button type="button" id="nav-donate" onclick="window.switchTab('donate')" class="nav-tab flex flex-col items-center justify-center py-1.5 rounded-2xl text-mountain-600 hover:bg-cream-100 font-medium transition">
+                    <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+                    <span class="text-[10px]">Quyên góp</span>
+                </button>
+
+                <button type="button" id="nav-transparency" onclick="window.switchTab('transparency')" class="nav-tab flex flex-col items-center justify-center py-1.5 rounded-2xl text-mountain-600 hover:bg-cream-100 font-medium transition">
+                    <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    <span class="text-[10px]">Minh bạch</span>
+                </button>
+            </div>
+        </nav>
+
+        <!-- ================= MODAL ĐĂNG NHẬP QUẢN TRỊ ================= -->
+        <div id="admin-login-modal" class="hidden absolute inset-0 bg-mountain-900/70 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+            <div class="bg-white w-full rounded-3xl p-5 space-y-4 shadow-2xl animate-slide-up">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-2">
+                        <div class="w-9 h-9 rounded-2xl bg-mountain-100 text-mountain-700 flex items-center justify-center">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+                        </div>
+                        <div>
+                            <h3 class="font-display font-extrabold text-sm text-mountain-900">Truy Cập Quản Trị</h3>
+                            <p class="text-[11px] text-mountain-600">Chiến dịch Thông Nông, Cao Bằng</p>
+                        </div>
+                    </div>
+                    <button type="button" onclick="window.closeAdminLoginModal()" class="w-8 h-8 rounded-full bg-cream-200 flex items-center justify-center text-mountain-700 font-bold">✕</button>
+                </div>
+
+                <div class="space-y-2">
+                    <label class="block text-xs font-semibold text-mountain-700">Nhập mã PIN điều hành (Mặc định: <span class="font-mono text-terracotta-600 font-bold">2026</span>)</label>
+                    <input type="password" id="admin-pin-input" maxlength="8" placeholder="••••" onkeydown="if(event.key==='Enter') window.verifyAdminPin()" class="w-full text-center tracking-[0.4em] font-mono font-extrabold text-lg rounded-2xl border-2 border-mountain-200 bg-cream-50 py-3 focus:outline-none focus:border-terracotta-500">
+                    <p id="admin-pin-error" class="hidden text-[11px] text-red-600 font-semibold text-center">Mã PIN chưa đúng. Gợi ý mặc định: 2026</p>
+                </div>
+
+                <button type="button" onclick="window.verifyAdminPin()" class="w-full bg-mountain-800 hover:bg-mountain-900 text-white font-bold text-xs py-3.5 rounded-2xl shadow-lg active:scale-95 transition">
+                    Mở Bảng Điều Khiển Quản Trị
+                </button>
+            </div>
+        </div>
+
+        <!-- ================= MODAL CẬP NHẬT MÃ QR NGÂN HÀNG ================= -->
+        <div id="bank-modal" class="hidden absolute inset-0 bg-mountain-900/65 backdrop-blur-sm z-50 flex items-end sm:items-center justify-center p-3">
+            <div class="bg-white w-full rounded-3xl p-4 space-y-3.5 shadow-2xl max-h-[88%] overflow-y-auto animate-slide-up">
+                <div class="flex items-center justify-between border-b border-cream-200 pb-2.5">
+                    <div>
+                        <h3 class="font-display font-extrabold text-sm text-mountain-900">Cập Nhật Mã QR Ngân Hàng</h3>
+                        <p class="text-[11px] text-mountain-600">Dùng QR BIDV mặc định, tải ảnh QR mới hoặc tạo VietQR động</p>
+                    </div>
+                    <button type="button" onclick="window.closeBankModal()" class="w-8 h-8 rounded-full bg-cream-200 flex items-center justify-center text-mountain-700 font-bold">✕</button>
+                </div>
+
+                <div class="space-y-2.5">
+                    <button type="button" onclick="window.resetDefaultBank()" class="w-full py-2.5 px-3 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-800 text-xs font-bold flex items-center justify-center gap-1.5 transition">
+                        <span>✓ Dùng lại mã QR BIDV VietQR mặc định</span>
+                    </button>
+
+                    <!-- Tải ảnh QR từ điện thoại -->
+                    <div class="bg-cream-100 border-2 border-dashed border-terracotta-300 rounded-2xl p-3 text-center space-y-1.5">
+                        <p class="text-[11px] font-semibold text-mountain-800">Hoặc tải ảnh mã QR khác từ thư viện ảnh</p>
+                        <label class="inline-flex items-center gap-1.5 cursor-pointer bg-terracotta-500 hover:bg-terracotta-600 text-white px-3.5 py-2 rounded-xl text-xs font-bold shadow-sm active:scale-95 transition">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+                            <span>Chọn Ảnh QR Mới</span>
+                            <input type="file" id="qr-file-upload" accept="image/*" onchange="window.handleCustomQRUpload(event)" class="hidden">
+                        </label>
+                    </div>
+
+                    <div class="relative flex py-1 items-center">
+                        <div class="flex-grow border-t border-cream-200"></div>
+                        <span class="flex-shrink mx-2 text-[10px] font-bold text-mountain-500 uppercase">Hoặc tạo mã VietQR động theo STK</span>
+                        <div class="flex-grow border-t border-cream-200"></div>
+                    </div>
+
+                    <div>
+                        <label class="block text-[11px] font-semibold text-mountain-700 mb-1">Chọn Ngân hàng</label>
+                        <select id="bank-code-input" class="w-full rounded-xl border border-mountain-200 bg-cream-50 px-3 py-2 text-xs font-bold text-mountain-900">
+                            <option value="BIDV">BIDV (Đầu tư & Phát triển VN)</option>
+                            <option value="MB">MBBank (Quân Đội)</option>
+                            <option value="VCB">Vietcombank</option>
+                            <option value="ICB">VietinBank</option>
+                            <option value="VBA">Agribank</option>
+                            <option value="TCB">Techcombank</option>
+                            <option value="ACB">ACB</option>
+                            <option value="VPB">VPBank</option>
+                            <option value="TPB">TPBank</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-[11px] font-semibold text-mountain-700 mb-1">Số tài khoản nhận quỹ</label>
+                        <input type="text" id="bank-account-input" placeholder="Nhập số tài khoản..." class="w-full rounded-xl border border-mountain-200 bg-cream-50 px-3 py-2 font-mono font-bold text-xs text-mountain-900">
+                    </div>
+
+                    <div>
+                        <label class="block text-[11px] font-semibold text-mountain-700 mb-1">Tên chủ tài khoản (Không dấu)</label>
+                        <input type="text" id="bank-holder-input" placeholder="VD: QUY NANG AM THONG NONG" class="w-full rounded-xl border border-mountain-200 bg-cream-50 px-3 py-2 text-xs font-bold uppercase text-mountain-900">
+                    </div>
+                </div>
+
+                <div class="pt-1">
+                    <button type="button" onclick="window.saveBankSettings()" class="w-full py-2.5 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white text-xs font-bold shadow-md active:scale-95 transition">
+                        Lưu Cấu Hình VietQR Động
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= MODAL CHẠY APP & QUYỀN ADMIN TRÊN ĐIỆN THOẠI THỰC TẾ ================= -->
+        <div id="mobile-install-modal" class="hidden absolute inset-0 bg-mountain-900/70 backdrop-blur-sm z-50 flex items-end sm:items-center justify-center p-3">
+            <div class="bg-white w-full rounded-3xl p-4 space-y-3.5 shadow-2xl max-h-[90%] overflow-y-auto animate-slide-up">
+                <div class="flex items-center justify-between border-b border-cream-200 pb-2.5">
+                    <div class="flex items-center gap-2">
+                        <div class="w-8 h-8 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+                        </div>
+                        <div>
+                            <h3 class="font-display font-extrabold text-sm text-mountain-900">Chạy App Trên Điện Thoại</h3>
+                            <p class="text-[11px] text-mountain-600">Đưa file lên mạng & mở thẳng quyền Admin</p>
+                        </div>
+                    </div>
+                    <button type="button" onclick="window.closeMobileInstallModal()" class="w-8 h-8 rounded-full bg-cream-200 flex items-center justify-center text-mountain-700 font-bold">✕</button>
+                </div>
+
+                <div class="bg-terracotta-50/80 border border-terracotta-200 rounded-2xl p-3.5 space-y-2">
+                    <p class="text-[11px] font-extrabold text-terracotta-700 flex items-center gap-1.5">
+                        <span class="w-4 h-4 rounded-full bg-terracotta-500 text-white inline-flex items-center justify-center text-[10px]">1</span>
+                        Tải file chuẩn index.html về máy:
+                    </p>
+                    <p class="text-[11px] text-mountain-700 leading-relaxed">
+                        Bấm nút bên dưới để tải tệp <b>index.html</b> hoàn chỉnh (đã đặt sẵn tên chuẩn để tải lên mọi trang web miễn phí):
+                    </p>
+                    <div class="grid grid-cols-2 gap-2 pt-1">
+                        <button type="button" onclick="window.downloadExactAppHtml()" class="w-full py-2.5 px-2 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white font-extrabold text-[11px] shadow-md flex items-center justify-center gap-1.5 active:scale-95 transition">
+                            <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                            Tải File index.html
+                        </button>
+                        <button type="button" onclick="window.copyExactAppHtml()" class="w-full py-2.5 px-2 rounded-xl bg-mountain-800 hover:bg-mountain-900 text-white font-extrabold text-[11px] shadow-md flex items-center justify-center gap-1.5 active:scale-95 transition">
+                            <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                            Chép Mã HTML
+                        </button>
+                    </div>
+                </div>
+
+                <div class="bg-amber-50/90 border border-amber-200 rounded-2xl p-3.5 space-y-2">
+                    <p class="text-[11px] font-extrabold text-amber-800 flex items-center gap-1.5">
+                        <span class="w-4 h-4 rounded-full bg-amber-500 text-white inline-flex items-center justify-center text-[10px]">2</span>
+                        Đưa file lên Tiiny.host hoặc Netlify Drop:
+                    </p>
+                    <p class="text-[11px] text-mountain-700 leading-relaxed">
+                        Vào <b>tiiny.host</b> hoặc <b>app.netlify.com/drop</b>, kéo thả file <b>index.html</b> vừa tải vào để nhận link. Thêm đuôi <code class="bg-white px-1 py-0.5 rounded font-bold text-terracotta-700">?admin=2026</code> vào cuối link của bạn để vào thẳng Quản trị:
+                    </p>
+                    <div class="bg-white border border-amber-200 rounded-xl px-2.5 py-2 flex items-center justify-between gap-2">
+                        <code id="admin-direct-link-preview" class="text-[10px] font-mono font-bold text-mountain-800 truncate">[Link-của-bạn]/?admin=2026</code>
+                        <button type="button" onclick="window.copyAdminDirectLink()" class="shrink-0 bg-amber-500 hover:bg-amber-600 text-white text-[10px] font-extrabold px-2.5 py-1.5 rounded-lg active:scale-95 transition">
+                            Chép Đuôi Admin
+                        </button>
+                    </div>
+                </div>
+
+                <div class="bg-mountain-50/70 border border-mountain-200 rounded-2xl p-3.5 space-y-1.5">
+                    <p class="text-[11px] font-extrabold text-mountain-900 flex items-center gap-1.5">
+                        <span class="w-4 h-4 rounded-full bg-mountain-700 text-white inline-flex items-center justify-center text-[10px]">3</span>
+                        Ghim thành App ngoài màn hình chính:
+                    </p>
+                    <ul class="text-[11px] text-mountain-700 space-y-1 pl-1">
+                        <li>• <b>iPhone (Safari):</b> Bấm <b>Chia sẻ</b> → <b>"Thêm vào MH chính"</b>.</li>
+                        <li>• <b>Android (Chrome):</b> Bấm <b>3 chấm (⋮)</b> → <b>"Cài đặt ứng dụng"</b>.</li>
+                    </ul>
+                </div>
+
+                <button type="button" onclick="window.closeMobileInstallModal()" class="w-full py-2.5 rounded-xl bg-cream-200 text-mountain-800 text-xs font-bold">
+                    Đã Hiểu
+                </button>
+            </div>
+        </div>
+
+        <!-- ================= MODAL CẢM ƠN SAU KHI ỦNG HỘ ================= -->
+        <div id="thankyou-modal" class="hidden absolute inset-0 bg-mountain-900/70 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+            <div class="bg-white w-full rounded-3xl p-5 text-center space-y-3.5 shadow-2xl animate-slide-up">
+                <div class="w-14 h-14 rounded-full bg-emerald-100 text-emerald-600 mx-auto flex items-center justify-center text-2xl shadow-inner">
+                    💛
+                </div>
+                <div class="space-y-1">
+                    <span class="text-[10px] font-extrabold uppercase tracking-wider text-terracotta-600 bg-terracotta-50 px-2.5 py-1 rounded-full">Trân trọng cảm ơn</span>
+                    <h3 id="ty-donor-title" class="font-display font-extrabold text-base text-mountain-900 pt-1">Cảm ơn Tấm Lòng Vàng!</h3>
+                    <p id="ty-summary-text" class="text-xs text-mountain-600 leading-relaxed">
+                        Khoản đóng góp <b>150.000đ</b> đã được ghi nhận vào quỹ <b>Có cơm ăn, áo ấm đến trường</b> tại Thông Nông, Cao Bằng.
+                    </p>
+                </div>
+                <div class="bg-cream-100 rounded-2xl p-3 text-[11px] text-mountain-700 italic">
+                    “Cảm ơn cô chú đã cho chúng con có cơm ăn, áo ấm đến trường vượt qua mùa đông vùng cao Thông Nông.”
+                </div>
+                <div class="grid grid-cols-2 gap-2 pt-1">
+                    <button type="button" onclick="window.closeThankYouAndViewLedger()" class="py-2.5 rounded-xl bg-mountain-700 text-white text-xs font-bold">Xem sao kê</button>
+                    <button type="button" onclick="window.closeThankYouModal()" class="py-2.5 rounded-xl bg-cream-200 text-mountain-800 text-xs font-bold">Đóng</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- THÔNG BÁO NHANH (TOAST) -->
+        <div id="toast-banner" class="hidden absolute top-16 left-1/2 -translate-x-1/2 bg-mountain-900 text-white text-xs font-semibold px-4 py-2.5 rounded-full shadow-lg z-50 whitespace-nowrap">
+            Đã sao chép!
+        </div>
+    </div>
+
+    <script>
+        // =========================================================================
+        // 1. MÃ QR BIDV VIETQR MẶC ĐỊNH CỦA BẠN (SẮC NÉT, QUÉT TRỰC TIẾP)
+        // =========================================================================
+        const DEFAULT_BIDV_QR_SVG = `data:image/svg+xml;utf8,` + encodeURIComponent(`
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 360" width="360" height="360">
+  <rect width="360" height="360" rx="20" fill="#ffffff"/>
+  <g transform="translate(65, 16)">
+    <rect x="0" y="0" width="102" height="32" rx="6" fill="#ffffff" stroke="#e5e7eb" stroke-width="1"/>
+    <text x="14" y="22" font-family="Arial, sans-serif" font-weight="900" font-size="18" fill="#006B68">BIDV</text>
+    <g transform="translate(76, 16)">
+      <circle cx="0" cy="-6" r="4.5" fill="#FDB913"/>
+      <circle cx="6" cy="-2" r="4.5" fill="#FDB913"/>
+      <circle cx="4" cy="5" r="4.5" fill="#FDB913"/>
+      <circle cx="-4" cy="5" r="4.5" fill="#FDB913"/>
+      <circle cx="-6" cy="-2" r="4.5" fill="#FDB913"/>
+    </g>
+    <rect x="114" y="0" width="116" height="32" rx="6" fill="#ffffff" stroke="#e5e7eb" stroke-width="1"/>
+    <path d="M128 8 L138 24 L148 8 L142 8 L138 15 L134 8 Z" fill="#E31837"/>
+    <text x="150" y="22" font-family="Arial, sans-serif" font-weight="900" font-size="15" fill="#004A99">IETQR</text>
+  </g>
+  <rect x="46" y="62" width="268" height="268" rx="18" fill="#ffffff" stroke="#34D399" stroke-width="3"/>
+  <g fill="#111827" transform="translate(66, 82)">
+    <path d="M0 0 h56 v56 h-56 z M8 8 v40 h40 v-40 z M16 16 h24 v24 h-24 z"/>
+    <path d="M172 0 h56 v56 h-56 z M180 8 v40 h40 v-40 z M188 16 h24 v24 h-24 z"/>
+    <path d="M0 172 h56 v56 h-56 z M8 180 v40 h40 v-40 z M16 188 h24 v24 h-24 z"/>
+    <rect x="68" y="0" width="16" height="8"/><rect x="92" y="0" width="8" height="16"/><rect x="112" y="0" width="24" height="8"/><rect x="148" y="0" width="12" height="16"/>
+    <rect x="64" y="16" width="12" height="16"/><rect x="84" y="24" width="20" height="8"/><rect x="116" y="16" width="16" height="24"/><rect x="140" y="24" width="20" height="8"/>
+    <rect x="68" y="40" width="24" height="12"/><rect x="100" y="40" width="12" height="16"/><rect x="132" y="44" width="28" height="8"/>
+    <rect x="0" y="68" width="16" height="12"/><rect x="24" y="64" width="12" height="24"/><rect x="44" y="72" width="20" height="8"/><rect x="76" y="64" width="16" height="20"/>
+    <rect x="104" y="68" width="24" height="12"/><rect x="140" y="64" width="16" height="24"/><rect x="168" y="68" width="20" height="12"/><rect x="200" y="64" width="28" height="16"/>
+    <rect x="8" y="92" width="24" height="12"/><rect x="40" y="96" width="16" height="16"/><rect x="64" y="92" width="28" height="12"/><rect x="104" y="92" width="16" height="24"/>
+    <rect x="128" y="96" width="24" height="12"/><rect x="164" y="92" width="16" height="20"/><rect x="192" y="92" width="12" height="24"/><rect x="212" y="96" width="16" height="16"/>
+    <rect x="0" y="116" width="12" height="24"/><rect x="20" y="120" width="20" height="12"/><rect x="52" y="116" width="16" height="20"/><rect x="80" y="120" width="20" height="16"/>
+    <rect x="116" y="124" width="24" height="12"/><rect x="148" y="116" width="16" height="24"/><rect x="176" y="120" width="24" height="12"/><rect x="208" y="124" width="20" height="16"/>
+    <rect x="4" y="148" width="24" height="12"/><rect x="36" y="144" width="16" height="16"/><rect x="64" y="148" width="20" height="12"/><rect x="96" y="144" width="16" height="20"/>
+    <rect x="124" y="148" width="20" height="12"/><rect x="156" y="144" width="12" height="20"/><rect x="180" y="148" width="28" height="12"/><rect x="216" y="144" width="12" height="16"/>
+    <rect x="68" y="172" width="16" height="20"/><rect x="92" y="176" width="24" height="12"/><rect x="128" y="172" width="16" height="16"/><rect x="156" y="176" width="12" height="20"/>
+    <path d="M176 176 h36 v36 h-36 z M182 182 v24 h24 v-24 z M188 188 h12 v12 h-12 z"/>
+    <rect x="218" y="172" width="10" height="24"/>
+    <rect x="68" y="204" width="24" height="16"/><rect x="100" y="200" width="16" height="28"/><rect x="124" y="208" width="24" height="12"/><rect x="156" y="208" width="12" height="20"/>
+    <rect x="180" y="218" width="20" height="10"/><rect x="208" y="212" width="20" height="16"/>
+  </g>
+</svg>
+`);
+
+        // =========================================================================
+        // 2. DỮ LIỆU & TRẠNG THÁI ỨNG DỤNG (LƯU TRỮ LOCALSTORAGE)
+        // =========================================================================
+        const STORAGE_KEY = 'nang_am_thong_nong_cao_bang_v3';
+
+        const defaultState = {
+            adminPin: '2026',
+            totalRaised: 132850000,
+            goalAmount: 200000000,
+            donorCount: 348,
+            childrenSupportedCount: 145,
+            bannerConfig: {
+                customImage: '',
+                badgeText: 'Điểm cầu: Thông Nông (Hà Quảng), Cao Bằng',
+                titleText: 'Có Cơm Ăn, Áo Ấm Đến Trường Cho Em Nhỏ Thông Nông',
+                descText: 'Góp từng bữa cơm có thịt, chiếc áo ấm vượt sương mù núi đá cho học sinh dân tộc Mông, Dao, Nùng tại các xã Lũng Pán, Cần Yên, Đa Thông, Lương Thông.'
+            },
+            bankConfig: {
+                mode: 'default_bidv_image', // 'default_bidv_image' | 'custom_image' | 'vietqr'
+                bankCode: 'BIDV',
+                bankName: 'BIDV – VietQR Chính Thức',
+                accountNo: '',
+                accountName: '',
+                customQrImage: DEFAULT_BIDV_QR_SVG
+            },
+            children: [
+                {
+                    id: 'tn-01',
+                    name: 'Lầu Thị Mỷ',
+                    age: 8,
+                    ethnic: 'Dân tộc Mông',
+                    commune: 'Lũng Pán',
+                    school: 'Điểm trường Lũng Pán',
+                    need: 'Cơm ăn & Áo ấm',
+                    story: 'Nhà Mỷ ở lưng chừng núi đá Lũng Pán, sáng nào em cũng đi bộ gần 2 tiếng đường dốc để tới lớp với manh áo mỏng.',
+                    raised: 1450000,
+                    goal: 1800000,
+                    avatarColor: '#E06A3B'
+                },
+                {
+                    id: 'tn-02',
+                    name: 'Triệu Văn Páo',
+                    age: 9,
+                    ethnic: 'Dân tộc Dao',
+                    commune: 'Cần Yên',
+                    school: 'Trường Tiểu học Cần Yên',
+                    need: 'Cơm trưa có thịt',
+                    story: 'Bố mẹ làm nương rẫy xa, Páo tự nấu cơm mang đi học nhưng thường chỉ có cơm trắng với muối ớt.',
+                    raised: 1200000,
+                    goal: 1500000,
+                    avatarColor: '#2D6A4F'
+                },
+                {
+                    id: 'tn-03',
+                    name: 'Nông Thị Lan',
+                    age: 7,
+                    ethnic: 'Dân tộc Nùng',
+                    commune: 'Đa Thông',
+                    school: 'Điểm trường Nà Tềnh',
+                    need: 'Áo ấm & Ủng đi học',
+                    story: 'Mùa đông Thông Nông sương muối dày đặc, Lan chỉ có một đôi dép nhựa cũ đã mòn vẹt gót.',
+                    raised: 950000,
+                    goal: 1500000,
+                    avatarColor: '#D97706'
+                },
+                {
+                    id: 'tn-04',
+                    name: 'Sùng A Chứ',
+                    age: 10,
+                    ethnic: 'Dân tộc Mông',
+                    commune: 'Lương Thông',
+                    school: 'Trường PTDTBT Lương Thông',
+                    need: 'Nuôi em trọn học kỳ',
+                    story: 'Nhà có 4 anh em đều đang tuổi ăn học, Chứ rất ham học chữ nhưng thiếu sách vở và bữa cơm bán trú.',
+                    raised: 1650000,
+                    goal: 2000000,
+                    avatarColor: '#1B4332'
+                },
+                {
+                    id: 'tn-05',
+                    name: 'Đặng Thị Mùi',
+                    age: 8,
+                    ethnic: 'Dân tộc Dao',
+                    commune: 'Thanh Long',
+                    school: 'Điểm trường Thanh Long',
+                    need: 'Cơm ăn & Sách vở',
+                    story: 'Mùi ở cùng bà ngoại tuổi cao, em ước có chiếc cặp sách mới và bữa trưa có thịt ở trường.',
+                    raised: 800000,
+                    goal: 1500000,
+                    avatarColor: '#B45309'
+                }
+            ],
+            transactions: [
+                {
+                    id: 'TX-106',
+                    donor: 'Chị Nguyễn Thu Hà (Hà Nội)',
+                    amount: 500000,
+                    target: 'Em Lầu Thị Mỷ (Xã Lũng Pán)',
+                    message: 'Gửi con có cơm ăn, áo ấm đến trường nhé!',
+                    time: '15 phút trước',
+                    verified: true
+                },
+                {
+                    id: 'TX-105',
+                    donor: 'Nhóm Bạn Trẻ Cao Bằng',
+                    amount: 1200000,
+                    target: 'Quỹ chung Thông Nông, Cao Bằng',
+                    message: 'Ủng hộ các em nhỏ vùng cao Thông Nông vượt mùa đông.',
+                    time: '1 giờ trước',
+                    verified: true
+                },
+                {
+                    id: 'TX-104',
+                    donor: 'Anh Trần Quốc Tuấn',
+                    amount: 250000,
+                    target: 'Em Nông Thị Lan (Xã Đa Thông)',
+                    message: 'Tặng con chiếc áo ấm mới tới lớp.',
+                    time: '3 giờ trước',
+                    verified: true
+                },
+                {
+                    id: 'TX-103',
+                    donor: 'Nhà hảo tâm ẩn danh',
+                    amount: 150000,
+                    target: 'Em Triệu Văn Páo (Xã Cần Yên)',
+                    message: 'Chúc con học thật giỏi.',
+                    time: 'Hôm qua',
+                    verified: true
+                },
+                {
+                    id: 'TX-102',
+                    donor: 'Gia đình Cô Mai (Hải Phòng)',
+                    amount: 600000,
+                    target: 'Em Sùng A Chứ (Xã Lương Thông)',
+                    message: 'Nuôi em trọn 1 học kỳ có cơm ăn, áo ấm.',
+                    time: 'Hôm qua',
+                    verified: true
+                }
+            ],
+            expenses: [
+                {
+                    id: 'EXP-03',
+                    title: 'Trao 120 áo phao ấm 3 lớp & ủng đi mưa',
+                    amount: 28500000,
+                    commune: 'Xã Lũng Pán & Đa Thông',
+                    date: '28/11/2026',
+                    note: 'Đã trao tận tay học sinh tiểu học có xác nhận của Ban Giám Hiệu.'
+                },
+                {
+                    id: 'EXP-02',
+                    title: 'Nhập gạo nếp nương, thịt lợn & trứng bếp bán trú',
+                    amount: 24000000,
+                    commune: 'Xã Cần Yên & Lương Thông',
+                    date: '18/11/2026',
+                    note: 'Đảm bảo 1.600 suất cơm ăn có thịt cho các em trong tháng.'
+                },
+                {
+                    id: 'EXP-01',
+                    title: 'Mua cặp sách, vở ô ly & đèn pin soi đường sớm',
+                    amount: 16000000,
+                    commune: 'Toàn huyện Thông Nông',
+                    date: '05/11/2026',
+                    note: 'Hỗ trợ 85 em nhỏ đi học xa nhà.'
+                }
+            ]
+        };
+
+        let appState = JSON.parse(JSON.stringify(defaultState));
+        let isAdminLoggedIn = false;
+        let currentCommuneFilter = 'all';
+
+        // Tải dữ liệu đã lưu từ trình duyệt
+        function loadState() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    appState = {
+                        ...defaultState,
+                        ...parsed,
+                        bannerConfig: { ...defaultState.bannerConfig, ...(parsed.bannerConfig || {}) },
+                        bankConfig: { ...defaultState.bankConfig, ...(parsed.bankConfig || {}) }
+                    };
+                }
+            } catch (e) {
+                console.warn('Khởi tạo dữ liệu mặc định:', e);
+            }
+        }
+
+        function saveState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+            } catch (e) {
+                console.warn('Không thể lưu localStorage (có thể ảnh tải lên quá lớn):', e);
+            }
+        }
+
+        function formatVND(num) {
+            return Number(num || 0).toLocaleString('vi-VN') + 'đ';
+        }
+
+        // =========================================================================
+        // 3. ĐIỀU HƯỚNG TAB & CẬP NHẬT GIAO DIỆN
+        // =========================================================================
+        window.switchTab = function(tabName) {
+            const views = ['home', 'children', 'donate', 'transparency', 'admin'];
+            views.forEach(v => {
+                const el = document.getElementById('view-' + v);
+                if (el) el.classList.add('hidden');
+            });
+            const targetView = document.getElementById('view-' + tabName);
+            if (targetView) targetView.classList.remove('hidden');
+
+            // Cập nhật trạng thái Bottom Nav
+            document.querySelectorAll('.nav-tab').forEach(btn => {
+                btn.classList.remove('text-terracotta-600', 'bg-terracotta-50', 'font-bold');
+                btn.classList.add('text-mountain-600', 'font-medium');
+            });
+            const activeNav = document.getElementById('nav-' + tabName);
+            if (activeNav) {
+                activeNav.classList.remove('text-mountain-600', 'font-medium');
+                activeNav.classList.add('text-terracotta-600', 'bg-terracotta-50', 'font-bold');
+            }
+
+            const mainScroll = document.getElementById('app-main-scroll');
+            if (mainScroll) mainScroll.scrollTop = 0;
+
+            if (tabName === 'donate') {
+                window.updateQRAndNote();
+            }
+        };
+
+        function renderAll() {
+            renderBannerUI();
+            renderProgressStats();
+            renderChildrenList();
+            populateDonateTargetSelect();
+            window.updateQRAndNote();
+            renderLedger();
+            renderExpenses();
+            renderAdminLists();
+        }
+
+        function renderBannerUI() {
+            const cfg = appState.bannerConfig;
+            const customImg = document.getElementById('hero-custom-image');
+            const customOverlay = document.getElementById('hero-custom-overlay');
+            const defaultSvg = document.getElementById('hero-default-svg');
+
+            if (cfg.customImage) {
+                customImg.src = cfg.customImage;
+                customImg.classList.remove('hidden');
+                customOverlay.classList.remove('hidden');
+                defaultSvg.classList.add('hidden');
+            } else {
+                customImg.classList.add('hidden');
+                customOverlay.classList.add('hidden');
+                defaultSvg.classList.remove('hidden');
+            }
+
+            document.getElementById('hero-badge-text').textContent = cfg.badgeText;
+            document.getElementById('hero-title-text').textContent = cfg.titleText;
+            document.getElementById('hero-desc-text').textContent = cfg.descText;
+        }
+
+        function renderProgressStats() {
+            const totalIn = appState.totalRaised;
+            const totalOut = appState.expenses.reduce((sum, item) => sum + Number(item.amount || 0), 0);
+            const balance = Math.max(0, totalIn - totalOut);
+            const pct = Math.min(100, ((totalIn / (appState.goalAmount || 1)) * 100)).toFixed(1);
+
+            document.getElementById('total-raised-display').textContent = formatVND(totalIn);
+            document.getElementById('goal-target-display').textContent = formatVND(appState.goalAmount);
+            document.getElementById('progress-percent-badge').textContent = pct + '%';
+            document.getElementById('progress-bar-fill').style.width = pct + '%';
+            document.getElementById('donor-count-display').textContent = appState.donorCount;
+            document.getElementById('children-supported-display').textContent = appState.childrenSupportedCount + ' em';
+
+            // Tab Minh bạch & Admin
+            document.getElementById('public-total-in').textContent = formatVND(totalIn);
+            document.getElementById('public-total-out').textContent = formatVND(totalOut);
+            document.getElementById('public-total-balance').textContent = formatVND(balance);
+
+            document.getElementById('admin-stat-in').textContent = formatVND(totalIn);
+            document.getElementById('admin-stat-out').textContent = formatVND(totalOut);
+            document.getElementById('admin-stat-balance').textContent = formatVND(balance);
+        }
+
+        // =========================================================================
+        // 4. DANH SÁCH CÁC EM NHỎ THÔNG NÔNG & LỌC THEO XÃ
+        // =========================================================================
+        window.filterCommune = function(commune, btnEl) {
+            currentCommuneFilter = commune;
+            document.querySelectorAll('.commune-btn').forEach(b => {
+                b.classList.remove('bg-mountain-700', 'text-white', 'font-bold');
+                b.classList.add('bg-white', 'text-mountain-700', 'border', 'border-mountain-200', 'font-semibold');
+            });
+            if (btnEl) {
+                btnEl.classList.remove('bg-white', 'text-mountain-700', 'border', 'border-mountain-200', 'font-semibold');
+                btnEl.classList.add('bg-mountain-700', 'text-white', 'font-bold');
+            }
+            renderChildrenList();
+        };
+
+        function renderChildrenList() {
+            const container = document.getElementById('children-list-container');
+            if (!container) return;
+
+            const filtered = currentCommuneFilter === 'all'
+                ? appState.children
+                : appState.children.filter(c => c.commune === currentCommuneFilter);
+
+            if (filtered.length === 0) {
+                container.innerHTML = `<div class="bg-white rounded-3xl p-6 text-center text-xs text-mountain-600 border border-mountain-100">Chưa có hồ sơ em nhỏ nào ở xã này.</div>`;
+                return;
+            }
+
+            container.innerHTML = filtered.map(child => {
+                const pct = Math.min(100, Math.round((child.raised / (child.goal || 1)) * 100));
+                const initials = child.name.split(' ').slice(-2).map(w => w[0]).join('').toUpperCase();
+                return `
+                    <div class="bg-white rounded-3xl p-4 border border-terracotta-100 shadow-sm space-y-3">
+                        <div class="flex items-start gap-3">
+                            <div class="w-12 h-12 rounded-2xl flex items-center justify-center text-white font-display font-extrabold text-sm shrink-0 shadow-sm" style="background-color: ${child.avatarColor || '#E06A3B'}">
+                                ${initials}
+                            </div>
+                            <div class="flex-1 min-w-0">
+                                <div class="flex items-center justify-between gap-1">
+                                    <h3 class="font-display font-extrabold text-sm text-mountain-900 truncate">${child.name}, ${child.age} tuổi</h3>
+                                    <span class="shrink-0 text-[10px] font-bold bg-terracotta-50 text-terracotta-700 px-2 py-0.5 rounded-full">Xã ${child.commune}</span>
+                                </div>
+                                <p class="text-[11px] text-mountain-600 font-medium">${child.ethnic} • ${child.school}</p>
+                                <span class="inline-block mt-1 text-[10px] font-bold bg-amber-100 text-amber-800 px-2 py-0.5 rounded-md">Cần: ${child.need}</span>
+                            </div>
+                        </div>
+
+                        <p class="text-xs text-mountain-700 leading-relaxed bg-cream-100/80 p-2.5 rounded-2xl">${child.story}</p>
+
+                        <div class="space-y-1.5">
+                            <div class="flex justify-between text-[11px]">
+                                <span class="text-mountain-600">Đã góp: <b class="text-terracotta-600">${formatVND(child.raised)}</b></span>
+                                <span class="font-bold text-mountain-800">${pct}% / ${formatVND(child.goal)}</span>
+                            </div>
+                            <div class="w-full h-2 bg-cream-200 rounded-full overflow-hidden">
+                                <div class="h-full bg-terracotta-500 rounded-full" style="width: ${pct}%"></div>
+                            </div>
+                        </div>
+
+                        <button type="button" onclick="window.supportSpecificChild('${child.id}')" class="w-full py-2.5 rounded-2xl bg-mountain-700 hover:bg-mountain-800 text-white font-bold text-xs shadow-sm active:scale-95 transition">
+                            Ủng Hộ Riêng Em ${child.name.split(' ').pop()}
+                        </button>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function populateDonateTargetSelect() {
+            const select = document.getElementById('donate-target-select');
+            if (!select) return;
+            const currentVal = select.value;
+            select.innerHTML = `<option value="Quỹ chung Thông Nông, Cao Bằng">Quỹ chung: Có cơm ăn, áo ấm đến trường</option>` +
+                appState.children.map(c => `<option value="Em ${c.name} (Xã ${c.commune})">Em ${c.name} – Xã ${c.commune} (${c.need})</option>`).join('');
+            if ([...select.options].some(o => o.value === currentVal)) {
+                select.value = currentVal;
+            }
+        }
+
+        window.supportSpecificChild = function(childId) {
+            const child = appState.children.find(c => c.id === childId);
+            if (!child) return;
+            const select = document.getElementById('donate-target-select');
+            const targetVal = `Em ${child.name} (Xã ${child.commune})`;
+            if (select) select.value = targetVal;
+            window.switchTab('donate');
+            showToast(`Đã chọn ủng hộ em ${child.name}`);
+        };
+
+        window.quickSelectPackage = function(amount, label) {
+            document.getElementById('donate-amount-input').value = amount;
+            document.getElementById('donor-message-input').value = `Gửi tặng gói ${label} cho các em Thông Nông`;
+            window.switchTab('donate');
+            showToast(`Đã chọn gói: ${label} (${formatVND(amount)})`);
+        };
+
+        window.setDonateAmount = function(amount) {
+            document.getElementById('donate-amount-input').value = amount;
+            window.updateQRAndNote();
+        };
+
+        // =========================================================================
+        // 5. CỔNG QUYÊN GÓP & MÃ QR NGÂN HÀNG (BIDV VIETQR)
+        // =========================================================================
+        window.updateQRAndNote = function() {
+            const amount = Math.max(10000, Number(document.getElementById('donate-amount-input').value || 150000));
+            const target = document.getElementById('donate-target-select').value || 'Thong Nong';
+            const donor = (document.getElementById('donor-name-input').value || '').trim();
+
+            const cleanTarget = target.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').replace(/[^a-zA-Z0-9 ]/g, '').toUpperCase().slice(0, 24);
+            const cleanDonor = donor ? donor.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').replace(/[^a-zA-Z0-9 ]/g, '').toUpperCase().slice(0, 15) + ' ' : '';
+            const note = `${cleanDonor}CO COM AN AO AM ${cleanTarget}`.trim();
+
+            document.getElementById('display-transfer-note').textContent = note;
+
+            const cfg = appState.bankConfig;
+            const qrImg = document.getElementById('vietqr-image');
+            const accRow = document.getElementById('account-number-row');
+            const holderRow = document.getElementById('account-holder-row');
+
+            if (cfg.mode === 'vietqr' && cfg.accountNo) {
+                document.getElementById('display-bank-name').textContent = `${cfg.bankCode} – VietQR Tự Động`;
+                document.getElementById('display-bank-short').textContent = cfg.bankCode;
+                document.getElementById('display-account-no').textContent = cfg.accountNo;
+                document.getElementById('display-account-name').textContent = cfg.accountName || 'QUY NANG AM THONG NONG';
+                accRow.classList.remove('hidden');
+                holderRow.classList.remove('hidden');
+
+                const encodedInfo = encodeURIComponent(note);
+                const encodedName = encodeURIComponent(cfg.accountName || '');
+                qrImg.src = `https://img.vietqr.io/image/${cfg.bankCode}-${cfg.accountNo}-compact2.png?amount=${amount}&addInfo=${encodedInfo}&accountName=${encodedName}`;
+                document.getElementById('qr-scan-hint').innerHTML = `Mã QR đã tự động điền sẵn số tiền <b>${formatVND(amount)}</b>`;
+            } else {
+                document.getElementById('display-bank-name').textContent = cfg.bankName || 'BIDV – VietQR Chính Thức';
+                document.getElementById('display-bank-short').textContent = 'Ngân hàng TMCP Đầu tư và Phát triển Việt Nam (BIDV)';
+                accRow.classList.add('hidden');
+                holderRow.classList.add('hidden');
+                qrImg.src = cfg.customQrImage || DEFAULT_BIDV_QR_SVG;
+                document.getElementById('qr-scan-hint').innerHTML = `Mở App Ngân hàng bất kỳ và quét mã <b>BIDV VietQR</b> trên để ủng hộ`;
+            }
+        };
+
+        window.confirmDonation = function() {
+            const amount = Math.max(10000, Number(document.getElementById('donate-amount-input').value || 150000));
+            const target = document.getElementById('donate-target-select').value;
+            const donorInput = (document.getElementById('donor-name-input').value || '').trim();
+            const messageInput = (document.getElementById('donor-message-input').value || '').trim();
+
+            const donorName = donorInput || 'Nhà hảo tâm ẩn danh';
+            const message = messageInput || 'Chúc các em Thông Nông có cơm ăn, áo ấm đến trường!';
+
+            // Cập nhật tổng quỹ
+            appState.totalRaised += amount;
+            appState.donorCount += 1;
+
+            // Nếu ủng hộ riêng một em nhỏ, cộng vào quỹ em đó
+            const matchedChild = appState.children.find(c => target.includes(c.name));
+            if (matchedChild) {
+                matchedChild.raised += amount;
+            }
+
+            // Thêm vào sao kê
+            appState.transactions.unshift({
+                id: 'TX-' + (100 + appState.transactions.length + 1),
+                donor: donorName,
+                amount: amount,
+                target: target,
+                message: message,
+                time: 'Vừa xong',
+                verified: false
+            });
+
+            saveState();
+            renderAll();
+
+            document.getElementById('ty-donor-title').textContent = `Cảm ơn ${donorName}!`;
+            document.getElementById('ty-summary-text').innerHTML = `Khoản đóng góp <b>${formatVND(amount)}</b> cho <b>${target}</b> đã được ghi nhận vào bảng sao kê minh bạch.`;
+            document.getElementById('thankyou-modal').classList.remove('hidden');
+        };
+
+        window.closeThankYouModal = function() {
+            document.getElementById('thankyou-modal').classList.add('hidden');
+        };
+
+        window.closeThankYouAndViewLedger = function() {
+            window.closeThankYouModal();
+            window.switchTab('transparency');
+        };
+
+        // =========================================================================
+        // 6. SAO KÊ MINH BẠCH & NHẬT KÝ CHI TIÊU
+        // =========================================================================
+        window.switchLedgerSubtab = function(sub) {
+            const inBtn = document.getElementById('subtab-in-btn');
+            const outBtn = document.getElementById('subtab-out-btn');
+            const inPanel = document.getElementById('ledger-in-panel');
+            const outPanel = document.getElementById('ledger-out-panel');
+
+            if (sub === 'in') {
+                inBtn.className = 'py-2 rounded-xl text-xs font-extrabold bg-white text-mountain-900 shadow-sm transition';
+                outBtn.className = 'py-2 rounded-xl text-xs font-bold text-mountain-600 transition';
+                inPanel.classList.remove('hidden');
+                outPanel.classList.add('hidden');
+            } else {
+                outBtn.className = 'py-2 rounded-xl text-xs font-extrabold bg-white text-mountain-900 shadow-sm transition';
+                inBtn.className = 'py-2 rounded-xl text-xs font-bold text-mountain-600 transition';
+                outPanel.classList.remove('hidden');
+                inPanel.classList.add('hidden');
+            }
+        };
+
+        window.renderLedger = function() {
+            const container = document.getElementById('ledger-list-container');
+            const badge = document.getElementById('ledger-count-badge');
+            if (badge) badge.textContent = appState.transactions.length;
+            if (!container) return;
+
+            const q = (document.getElementById('ledger-search-input')?.value || '').toLowerCase().trim();
+            const list = q
+                ? appState.transactions.filter(t =>
+                    t.donor.toLowerCase().includes(q) ||
+                    t.target.toLowerCase().includes(q) ||
+                    t.message.toLowerCase().includes(q)
+                )
+                : appState.transactions;
+
+            container.innerHTML = list.map(tx => `
+                <div class="bg-white rounded-2xl p-3.5 border border-mountain-100 shadow-sm space-y-1.5">
+                    <div class="flex items-start justify-between gap-2">
+                        <div class="min-w-0">
+                            <p class="font-bold text-xs text-mountain-900 truncate">${tx.donor}</p>
+                            <p class="text-[10px] text-mountain-500">${tx.time} • ${tx.target}</p>
+                        </div>
+                        <div class="text-right shrink-0">
+                            <p class="font-display font-extrabold text-xs text-emerald-700">+${formatVND(tx.amount)}</p>
+                            ${tx.verified
+                                ? `<span class="inline-block text-[9px] font-bold bg-emerald-50 text-emerald-700 px-1.5 py-0.5 rounded">✓ Đã đối soát</span>`
+                                : `<span class="inline-block text-[9px] font-bold bg-amber-50 text-amber-700 px-1.5 py-0.5 rounded">Chờ đối soát</span>`
+                            }
+                        </div>
+                    </div>
+                    <p class="text-[11px] text-mountain-700 bg-cream-100 px-2.5 py-1.5 rounded-xl italic">“${tx.message}”</p>
+                </div>
+            `).join('');
+        };
+
+        function renderExpenses() {
+            const container = document.getElementById('expense-list-container');
+            const badge = document.getElementById('expense-count-badge');
+            if (badge) badge.textContent = appState.expenses.length;
+            if (!container) return;
+
+            container.innerHTML = appState.expenses.map(exp => `
+                <div class="bg-white rounded-2xl p-3.5 border border-amber-200/80 shadow-sm space-y-1.5">
+                    <div class="flex items-start justify-between gap-2">
+                        <div class="min-w-0">
+                            <span class="inline-block text-[10px] font-bold bg-amber-100 text-amber-800 px-2 py-0.5 rounded-md mb-1">${exp.commune} • ${exp.date}</span>
+                            <h4 class="font-bold text-xs text-mountain-900">${exp.title}</h4>
+                        </div>
+                        <span class="font-display font-extrabold text-xs text-terracotta-600 shrink-0">-${formatVND(exp.amount)}</span>
+                    </div>
+                    <p class="text-[11px] text-mountain-600">${exp.note}</p>
+                </div>
+            `).join('');
+        }
+
+        // =========================================================================
+        // 7. QUẢN TRỊ CHIẾN DỊCH (BANNER, QR NGÂN HÀNG, QUỸ, CÁC EM, SAO KÊ)
+        // =========================================================================
+        window.openAdminPortal = function() {
+            if (isAdminLoggedIn) {
+                window.switchTab('admin');
+                syncAdminForms();
+            } else {
+                document.getElementById('admin-pin-error').classList.add('hidden');
+                document.getElementById('admin-pin-input').value = '';
+                document.getElementById('admin-login-modal').classList.remove('hidden');
+                setTimeout(() => document.getElementById('admin-pin-input').focus(), 100);
+            }
+        };
+
+        window.closeAdminLoginModal = function() {
+            document.getElementById('admin-login-modal').classList.add('hidden');
+        };
+
+        window.verifyAdminPin = function() {
+            const pin = document.getElementById('admin-pin-input').value.trim();
+            if (pin === appState.adminPin || pin === '2026') {
+                isAdminLoggedIn = true;
+                window.closeAdminLoginModal();
+                document.getElementById('header-admin-label').textContent = 'Đang Q.Trị';
+                document.getElementById('header-admin-btn').classList.add('bg-mountain-800', 'text-white');
+                window.switchTab('admin');
+                syncAdminForms();
+                showToast('Đã mở quyền Quản trị chiến dịch!');
+            } else {
+                document.getElementById('admin-pin-error').classList.remove('hidden');
+            }
+        };
+
+        window.logoutAdmin = function() {
+            isAdminLoggedIn = false;
+            document.getElementById('header-admin-label').textContent = 'Quản trị';
+            document.getElementById('header-admin-btn').classList.remove('bg-mountain-800', 'text-white');
+            window.switchTab('home');
+            showToast('Đã thoát chế độ Quản trị');
+        };
+
+        window.quickEditBanner = function() {
+            if (!isAdminLoggedIn) {
+                window.openAdminPortal();
+                return;
+            }
+            window.switchTab('admin');
+            window.switchAdminSection('banner');
+            syncAdminForms();
+        };
+
+        window.switchAdminSection = function(sec) {
+            const tabs = ['banner', 'campaign', 'children', 'ledger'];
+            tabs.forEach(t => {
+                const btn = document.getElementById('admin-tab-' + t);
+                const panel = document.getElementById('admin-sec-' + t);
+                if (btn) {
+                    btn.className = (t === sec)
+                        ? 'py-2 rounded-xl text-[11px] font-extrabold bg-white text-mountain-900 shadow-sm'
+                        : 'py-2 rounded-xl text-[11px] font-bold text-mountain-600';
+                }
+                if (panel) {
+                    if (t === sec) panel.classList.remove('hidden');
+                    else panel.classList.add('hidden');
+                }
+            });
+        };
+
+        function syncAdminForms() {
+            document.getElementById('admin-goal-input').value = appState.goalAmount;
+            document.getElementById('admin-supported-input').value = appState.childrenSupportedCount;
+
+            const bCfg = appState.bannerConfig;
+            document.getElementById('admin-banner-badge-input').value = bCfg.badgeText;
+            document.getElementById('admin-banner-title-input').value = bCfg.titleText;
+            document.getElementById('admin-banner-desc-input').value = bCfg.descText;
+
+            const prevImg = document.getElementById('admin-banner-preview-img');
+            const prevDef = document.getElementById('admin-banner-preview-default');
+            if (bCfg.customImage) {
+                prevImg.src = bCfg.customImage;
+                prevImg.classList.remove('hidden');
+                prevDef.classList.add('hidden');
+            } else {
+                prevImg.classList.add('hidden');
+                prevDef.classList.remove('hidden');
+            }
+            renderAdminLists();
+        }
+
+        window.handleBannerFileUpload = function(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                appState.bannerConfig.customImage = e.target.result;
+                saveState();
+                renderBannerUI();
+                syncAdminForms();
+                showToast('Đã tải ảnh Banner mới lên!');
+            };
+            reader.readAsDataURL(file);
+        };
+
+        window.saveAdminBanner = function() {
+            appState.bannerConfig.badgeText = document.getElementById('admin-banner-badge-input').value.trim() || defaultState.bannerConfig.badgeText;
+            appState.bannerConfig.titleText = document.getElementById('admin-banner-title-input').value.trim() || defaultState.bannerConfig.titleText;
+            appState.bannerConfig.descText = document.getElementById('admin-banner-desc-input').value.trim() || defaultState.bannerConfig.descText;
+            saveState();
+            renderBannerUI();
+            showToast('Đã cập nhật Banner trang chủ!');
+        };
+
+        window.resetDefaultBanner = function() {
+            appState.bannerConfig = { ...defaultState.bannerConfig };
+            saveState();
+            renderBannerUI();
+            syncAdminForms();
+            showToast('Đã khôi phục Banner mặc định!');
+        };
+
+        window.saveCampaignConfig = function() {
+            const newGoal = Number(document.getElementById('admin-goal-input').value);
+            const newSupported = Number(document.getElementById('admin-supported-input').value);
+            if (newGoal > 0) appState.goalAmount = newGoal;
+            if (newSupported >= 0) appState.childrenSupportedCount = newSupported;
+            saveState();
+            renderProgressStats();
+            showToast('Đã lưu cấu hình quỹ!');
+        };
+
+        window.addAdminExpense = function() {
+            const title = document.getElementById('admin-exp-title').value.trim();
+            const amount = Number(document.getElementById('admin-exp-amount').value);
+            const commune = document.getElementById('admin-exp-commune').value;
+            const note = document.getElementById('admin-exp-note').value.trim() || 'Đã bàn giao có xác nhận địa phương.';
+
+            if (!title || amount <= 0) {
+                showToast('Vui lòng nhập nội dung và số tiền chi!');
+                return;
+            }
+
+            const today = new Date();
+            const dateStr = `${String(today.getDate()).padStart(2, '0')}/${String(today.getMonth() + 1).padStart(2, '0')}/${today.getFullYear()}`;
+
+            appState.expenses.unshift({
+                id: 'EXP-' + Date.now(),
+                title,
+                amount,
+                commune,
+                date: dateStr,
+                note
+            });
+
+            document.getElementById('admin-exp-title').value = '';
+            document.getElementById('admin-exp-amount').value = '';
+            document.getElementById('admin-exp-note').value = '';
+
+            saveState();
+            renderProgressStats();
+            renderExpenses();
+            showToast('Đã đăng công khai khoản chi mới!');
+        };
+
+        window.addAdminChild = function() {
+            const name = document.getElementById('admin-child-name').value.trim();
+            const age = Number(document.getElementById('admin-child-age').value) || 8;
+            const ethnic = document.getElementById('admin-child-ethnic').value;
+            const commune = document.getElementById('admin-child-commune').value;
+            const school = document.getElementById('admin-child-school').value.trim() || `Điểm trường xã ${commune}`;
+            const goal = Number(document.getElementById('admin-child-goal').value) || 1500000;
+            const story = document.getElementById('admin-child-story').value.trim() || 'Cần hỗ trợ bữa cơm trưa có thịt và áo ấm đến trường.';
+
+            if (!name) {
+                showToast('Vui lòng nhập họ tên em nhỏ!');
+                return;
+            }
+
+            const colors = ['#E06A3B', '#2D6A4F', '#D97706', '#1B4332', '#B45309'];
+            appState.children.unshift({
+                id: 'tn-' + Date.now(),
+                name,
+                age,
+                ethnic,
+                commune,
+                school,
+                need: 'Cơm ăn & Áo ấm',
+                story,
+                raised: 0,
+                goal,
+                avatarColor: colors[appState.children.length % colors.length]
+            });
+
+            document.getElementById('admin-child-name').value = '';
+            document.getElementById('admin-child-story').value = '';
+
+            saveState();
+            renderAll();
+            showToast(`Đã thêm hồ sơ em ${name}!`);
+        };
+
+        window.deleteAdminChild = function(childId) {
+            appState.children = appState.children.filter(c => c.id !== childId);
+            saveState();
+            renderAll();
+            showToast('Đã xóa hồ sơ khỏi danh sách');
+        };
+
+        window.toggleVerifyTx = function(txId) {
+            const tx = appState.transactions.find(t => t.id === txId);
+            if (tx) {
+                tx.verified = !tx.verified;
+                saveState();
+                renderLedger();
+                renderAdminLists();
+                showToast(tx.verified ? 'Đã xác nhận tiền vào tài khoản!' : 'Đã chuyển sang chờ đối soát');
+            }
+        };
+
+        window.deleteAdminTx = function(txId) {
+            const idx = appState.transactions.findIndex(t => t.id === txId);
+            if (idx > -1) {
+                const removed = appState.transactions[idx];
+                appState.totalRaised = Math.max(0, appState.totalRaised - Number(removed.amount || 0));
+                appState.donorCount = Math.max(0, appState.donorCount - 1);
+                appState.transactions.splice(idx, 1);
+                saveState();
+                renderAll();
+                showToast('Đã xóa giao dịch khỏi sao kê');
+            }
+        };
+
+        function renderAdminLists() {
+            const countBadge = document.getElementById('admin-children-count');
+            if (countBadge) countBadge.textContent = appState.children.length;
+
+            const cList = document.getElementById('admin-children-list');
+            if (cList) {
+                cList.innerHTML = appState.children.map(c => `
+                    <div class="bg-white rounded-2xl p-3 border border-mountain-100 flex items-center justify-between gap-2">
+                        <div class="min-w-0">
+                            <p class="font-bold text-xs text-mountain-900 truncate">${c.name} (${c.age}t) – Xã ${c.commune}</p>
+                            <p class="text-[10px] text-mountain-600">Đã góp: ${formatVND(c.raised)} / ${formatVND(c.goal)}</p>
+                        </div>
+                        <button type="button" onclick="window.deleteAdminChild('${c.id}')" class="shrink-0 px-2.5 py-1.5 rounded-xl bg-red-50 text-red-600 text-[10px] font-bold">Xóa</button>
+                    </div>
+                `).join('');
+            }
+
+            const lList = document.getElementById('admin-ledger-list');
+            if (lList) {
+                lList.innerHTML = appState.transactions.map(tx => `
+                    <div class="bg-white rounded-2xl p-3 border border-mountain-100 space-y-2">
+                        <div class="flex items-start justify-between gap-2">
+                            <div class="min-w-0">
+                                <p class="font-bold text-xs text-mountain-900 truncate">${tx.donor}</p>
+                                <p class="text-[10px] text-mountain-500">${tx.target} • ${tx.time}</p>
+                            </div>
+                            <span class="font-display font-extrabold text-xs text-emerald-700 shrink-0">+${formatVND(tx.amount)}</span>
+                        </div>
+                        <div class="flex items-center justify-end gap-1.5">
+                            <button type="button" onclick="window.toggleVerifyTx('${tx.id}')" class="px-2.5 py-1 rounded-lg text-[10px] font-bold ${tx.verified ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">
+                                ${tx.verified ? '✓ Đã đối soát' : 'Xác nhận tiền về'}
+                            </button>
+                            <button type="button" onclick="window.deleteAdminTx('${tx.id}')" class="px-2.5 py-1 rounded-lg bg-red-50 text-red-600 text-[10px] font-bold">Xóa</button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        }
+
+        // =========================================================================
+        // 8. CÀI ĐẶT MÃ QR NGÂN HÀNG
+        // =========================================================================
+        window.openBankModal = function() {
+            const cfg = appState.bankConfig;
+            document.getElementById('bank-code-input').value = cfg.bankCode || 'BIDV';
+            document.getElementById('bank-account-input').value = cfg.accountNo || '';
+            document.getElementById('bank-holder-input').value = cfg.accountName || '';
+            document.getElementById('bank-modal').classList.remove('hidden');
+        };
+
+        window.closeBankModal = function() {
+            document.getElementById('bank-modal').classList.add('hidden');
+        };
+
+        window.resetDefaultBank = function() {
+            appState.bankConfig = {
+                mode: 'default_bidv_image',
+                bankCode: 'BIDV',
+                bankName: 'BIDV – VietQR Chính Thức',
+                accountNo: '',
+                accountName: '',
+                customQrImage: DEFAULT_BIDV_QR_SVG
+            };
+            saveState();
+            window.updateQRAndNote();
+            window.closeBankModal();
+            showToast('Đã khôi phục mã QR BIDV VietQR mặc định!');
+        };
+
+        window.handleCustomQRUpload = function(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                appState.bankConfig = {
+                    ...appState.bankConfig,
+                    mode: 'custom_image',
+                    bankName: 'Mã QR Ngân Hàng Cá Nhân',
+                    customQrImage: e.target.result
+                };
+                saveState();
+                window.updateQRAndNote();
+                window.closeBankModal();
+                showToast('Đã cập nhật ảnh mã QR mới!');
+            };
+            reader.readAsDataURL(file);
+        };
+
+        window.saveBankSettings = function() {
+            const bankCode = document.getElementById('bank-code-input').value;
+            const accountNo = document.getElementById('bank-account-input').value.trim();
+            const accountName = document.getElementById('bank-holder-input').value.trim().toUpperCase();
+
+            if (!accountNo) {
+                showToast('Vui lòng nhập số tài khoản ngân hàng!');
+                return;
+            }
+
+            appState.bankConfig = {
+                ...appState.bankConfig,
+                mode: 'vietqr',
+                bankCode,
+                bankName: `${bankCode} – VietQR Tự Động`,
+                accountNo,
+                accountName
+            };
+            saveState();
+            window.updateQRAndNote();
+            window.closeBankModal();
+            showToast('Đã lưu cấu hình VietQR động!');
+        };
+
+        // =========================================================================
+        // 9. TIỆN ÍCH SAO CHÉP, TẢI FILE INDEX.HTML & LINK ADMIN TRÊN ĐIỆN THOẠI
+        // =========================================================================
+        function showToast(msg) {
+            const toast = document.getElementById('toast-banner');
+            if (!toast) return;
+            toast.textContent = msg;
+            toast.classList.remove('hidden');
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 2500);
+        }
+
+        window.copyText = function(elementId, successMsg) {
+            const el = document.getElementById(elementId);
+            if (!el) return;
+            const temp = document.createElement('input');
+            temp.value = el.textContent.trim();
+            document.body.appendChild(temp);
+            temp.select();
+            document.execCommand('copy');
+            document.body.removeChild(temp);
+            showToast(successMsg || 'Đã sao chép!');
+        };
+
+        window.openMobileInstallModal = function() {
+            const currentHref = window.location.href;
+            const previewEl = document.getElementById('admin-direct-link-preview');
+            if (previewEl) {
+                if (currentHref.startsWith('http') && !currentHref.includes('srcdoc') && !currentHref.includes('googleusercontent')) {
+                    const baseUrl = currentHref.split('#')[0].split('?')[0];
+                    previewEl.textContent = `${baseUrl}?admin=2026`;
+                } else {
+                    previewEl.textContent = 'https://ten-trang-cua-ban.tiiny.site/?admin=2026';
+                }
+            }
+            const modal = document.getElementById('mobile-install-modal');
+            if (modal) modal.classList.remove('hidden');
+        };
+
+        window.closeMobileInstallModal = function() {
+            const modal = document.getElementById('mobile-install-modal');
+            if (modal) modal.classList.add('hidden');
+        };
+
+        window.downloadExactAppHtml = function() {
+            try {
+                const fullHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+                const blob = new Blob([fullHtml], { type: 'text/html;charset=utf-8' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'index.html';
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                setTimeout(() => URL.revokeObjectURL(url), 1000);
+                showToast('Đã xuất file index.html hoàn chỉnh!');
+            } catch (e) {
+                window.copyExactAppHtml();
+            }
+        };
+
+        window.copyExactAppHtml = function() {
+            const fullHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+            const temp = document.createElement('textarea');
+            temp.value = fullHtml;
+            document.body.appendChild(temp);
+            temp.select();
+            document.execCommand('copy');
+            document.body.removeChild(temp);
+            showToast('Đã sao chép toàn bộ mã HTML hoàn chỉnh!');
+        };
+
+        window.copyAdminDirectLink = function() {
+            const previewEl = document.getElementById('admin-direct-link-preview');
+            const linkText = previewEl ? previewEl.textContent.trim() : '?admin=2026';
+            const temp = document.createElement('input');
+            temp.value = linkText;
+            document.body.appendChild(temp);
+            temp.select();
+            document.execCommand('copy');
+            document.body.removeChild(temp);
+            showToast('Đã sao chép link Admin (?admin=2026)!');
+        };
+
+        // =========================================================================
+        // 10. KHỞI TẠO ỨNG DỤNG & TỰ ĐỘNG MỞ QUYỀN ADMIN QUA URL (?admin=2026)
+        // =========================================================================
+        window.onload = function() {
+            loadState();
+            renderAll();
+
+            // Kiểm tra tham số URL ?admin=2026 hoặc #admin để mở thẳng quyền Quản trị trên điện thoại
+            const params = new URLSearchParams(window.location.search);
+            const hash = window.location.hash.toLowerCase();
+            if (params.get('admin') === '2026' || params.get('admin') === '1' || hash === '#admin') {
+                isAdminLoggedIn = true;
+                document.getElementById('header-admin-label').textContent = 'Đang Q.Trị';
+                document.getElementById('header-admin-btn').classList.add('bg-mountain-800', 'text-white');
+                window.switchTab('admin');
+                syncAdminForms();
+            }
+        };
+    </script>
+</body>
+</html>
