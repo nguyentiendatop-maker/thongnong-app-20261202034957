@@ -1303,6 +1303,27 @@
             }
         }
 
+        async function unpackNtfyState(packet) {
+            if (!packet) return null;
+            if (packet.message) {
+                if (packet.message === 'You received a file: attachment.json' && packet.attachment && packet.attachment.url) {
+                    try {
+                        const res = await fetch(packet.attachment.url);
+                        if (!res.ok) return null;
+                        return await res.json();
+                    } catch (err) {
+                        return null;
+                    }
+                }
+                try {
+                    return JSON.parse(packet.message);
+                } catch (err) {
+                    return null;
+                }
+            }
+            return null;
+        }
+
         async function pushStateToCloud() {
             const dot = document.getElementById('sync-status-dot');
             try {
@@ -1334,13 +1355,16 @@
                     coAdmins: appState.coAdmins
                 };
 
-                await fetch(SYNC_ROOM_URL, {
+                const res = await fetch(SYNC_ROOM_URL, {
                     method: 'POST',
                     body: JSON.stringify(slimPayload)
                 });
-                if (dot) {
+                if (dot && res.ok) {
                     dot.className = 'w-2 h-2 rounded-full bg-emerald-500 shrink-0';
                     dot.title = 'Đã đồng bộ đám mây (Điện thoại ↔ Laptop)';
+                } else if (dot) {
+                    dot.className = 'w-2 h-2 rounded-full bg-amber-400 shrink-0';
+                    dot.title = 'Không thể gửi dữ liệu đồng bộ';
                 }
             } catch (e) {
                 if (dot) {
@@ -1360,13 +1384,11 @@
                     for (let i = lines.length - 1; i >= 0; i--) {
                         if (!lines[i]) continue;
                         const msgObj = JSON.parse(lines[i]);
-                        if (msgObj && msgObj.message) {
-                            const remoteState = JSON.parse(msgObj.message);
-                            if (remoteState && remoteState.updatedAt && remoteState.updatedAt > (appState.updatedAt || 0)) {
-                                appState = Object.assign({}, appState, remoteState);
-                                localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
-                                renderAll();
-                            }
+                        const remoteState = await unpackNtfyState(msgObj);
+                        if (remoteState && remoteState.updatedAt && remoteState.updatedAt > (appState.updatedAt || 0)) {
+                            appState = Object.assign({}, appState, remoteState);
+                            localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+                            renderAll();
                             break;
                         }
                     }
@@ -1375,11 +1397,11 @@
 
                 // Lắng nghe cập nhật thời gian thực SSE
                 const evtSource = new EventSource(SYNC_ROOM_URL + '/sse');
-                evtSource.onmessage = function(event) {
+                evtSource.onmessage = async function(event) {
                     try {
                         const packet = JSON.parse(event.data);
-                        if (packet && packet.message) {
-                            const incoming = JSON.parse(packet.message);
+                        const incoming = await unpackNtfyState(packet);
+                        if (incoming) {
                             if (incoming && incoming.sender !== deviceClientId && incoming.updatedAt > (appState.updatedAt || 0)) {
                                 appState = Object.assign({}, appState, incoming);
                                 localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
@@ -1389,6 +1411,42 @@
                         }
                     } catch (err) {}
                 };
+                evtSource.onerror = function() {
+                    if (dot) dot.className = 'w-2 h-2 rounded-full bg-amber-400 shrink-0';
+                };
+
+                window.setInterval(async function() {
+                    try {
+                        const res = await fetch(SYNC_ROOM_URL + '/json?poll=1&since=all');
+                        if (!res.ok) return;
+                        const text = await res.text();
+                        const lines = text.trim().split('\n');
+                        for (let i = lines.length - 1; i >= 0; i--) {
+                            if (!lines[i]) continue;
+                            const packet = JSON.parse(lines[i]);
+                            const incoming = await unpackNtfyState(packet);
+                            if (incoming && incoming.updatedAt && incoming.updatedAt > (appState.updatedAt || 0)) {
+                                appState = Object.assign({}, appState, incoming);
+                                localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+                                renderAll();
+                                showToast('🔄 Đã tự động đồng bộ dữ liệu mới!');
+                                break;
+                            }
+                        }
+                    } catch (err) {}
+                }, 15000);
+
+                window.addEventListener('storage', function(event) {
+                    if (event.key === STORAGE_KEY && event.newValue) {
+                        try {
+                            const localState = JSON.parse(event.newValue);
+                            if (localState.updatedAt > (appState.updatedAt || 0)) {
+                                appState = Object.assign({}, appState, localState);
+                                renderAll();
+                            }
+                        } catch (err) {}
+                    }
+                });
             } catch (e) {
                 if (dot) dot.className = 'w-2 h-2 rounded-full bg-amber-400 shrink-0';
             }
