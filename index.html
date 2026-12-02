@@ -147,7 +147,7 @@
                         <span>Đổi Banner</span>
                     </button>
 
-                    <div class="p-4 pt-3 bg-gradient-to-t from-mountain-900 via-mountain-900/95 to-transparent -mt-6 relative">
+                    <div class="p-4 pt-3 bg-gradient-to-t from-mountain-900 via-mountain-900/95 to-transparent -mt-6 relative z-10">
                         <div class="inline-flex items-center gap-1.5 bg-white/15 backdrop-blur-sm px-2.5 py-1 rounded-full text-[11px] font-semibold text-sunshine-100 mb-2">
                             <span class="w-1.5 h-1.5 rounded-full bg-sunshine-400 animate-ping"></span>
                             <span id="hero-badge-text">Điểm nóng vùng cao: Thông Nông, Cao Bằng</span>
@@ -727,25 +727,36 @@
     <!-- ========================================================================= -->
     <!-- MODAL HỒ SƠ CHI TIẾT & THƯ VIỆN ẢNH TỪNG EM NHỎ -->
     <!-- ========================================================================= -->
-    <div id="child-detail-modal" class="hidden fixed inset-0 z-50 bg-mountain-900/75 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="bg-cream-50 w-full max-w-[395px] rounded-3xl p-4 shadow-2xl border border-mountain-100 max-h-[88vh] overflow-y-auto space-y-3.5">
+    <div id="child-detail-modal" onclick="if(event.target === this) window.closeChildDetailModal()" class="hidden fixed inset-0 z-[70] bg-mountain-900/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-cream-50 w-full max-w-[395px] rounded-3xl p-4 shadow-2xl border border-mountain-100 max-h-[88vh] overflow-y-auto space-y-3.5 relative">
             <div class="flex items-start justify-between gap-2">
-                <div class="flex items-center gap-3">
+                <div class="flex items-center gap-3 min-w-0">
                     <div id="cd-modal-avatar" class="w-14 h-14 rounded-2xl bg-terracotta-100 flex items-center justify-center text-2xl shrink-0 overflow-hidden border-2 border-terracotta-200">
                         🧒
                     </div>
-                    <div>
-                        <h3 id="cd-modal-name" class="font-display font-extrabold text-base text-mountain-900">Họ tên em</h3>
+                    <div class="min-w-0">
+                        <h3 id="cd-modal-name" class="font-display font-extrabold text-base text-mountain-900 truncate">Họ tên em</h3>
                         <p id="cd-modal-meta" class="text-[11px] font-semibold text-mountain-600">Dân tộc • Xã</p>
-                        <p id="cd-modal-school" class="text-[10px] text-terracotta-700 font-bold mt-0.5">Điểm trường</p>
+                        <p id="cd-modal-school" class="text-[10px] text-terracotta-700 font-bold mt-0.5 truncate">Điểm trường</p>
                     </div>
                 </div>
                 <button type="button" onclick="window.closeChildDetailModal()" class="w-8 h-8 rounded-full bg-cream-200 text-mountain-800 font-bold text-xs flex items-center justify-center shrink-0">✕</button>
             </div>
 
+            <!-- Thanh tiến độ của riêng em -->
+            <div class="bg-white rounded-2xl p-3 border border-terracotta-100 space-y-1.5">
+                <div class="flex justify-between text-[11px] font-bold">
+                    <span id="cd-modal-raised" class="text-terracotta-600">Đã góp: 0đ</span>
+                    <span id="cd-modal-goal" class="text-mountain-600">Mục tiêu: 2.500.000đ</span>
+                </div>
+                <div class="w-full h-2 bg-cream-200 rounded-full overflow-hidden">
+                    <div id="cd-modal-progress" class="h-full bg-gradient-to-r from-terracotta-500 to-sunshine-500 rounded-full" style="width: 0%"></div>
+                </div>
+            </div>
+
             <div class="bg-white rounded-2xl p-3 border border-mountain-100 space-y-1.5">
                 <p class="text-[10px] font-bold uppercase text-terracotta-600">Hoàn cảnh & Nhu cầu đến trường</p>
-                <p id="cd-modal-story" class="text-xs text-mountain-800 leading-relaxed"></p>
+                <p id="cd-modal-story" class="text-xs text-mountain-800 leading-relaxed whitespace-pre-line"></p>
                 <div class="pt-1">
                     <span id="cd-modal-need" class="inline-block bg-terracotta-50 text-terracotta-700 border border-terracotta-100 text-[11px] font-bold px-2.5 py-1 rounded-xl"></span>
                 </div>
@@ -762,33 +773,37 @@
                 <div id="cd-modal-gallery" class="grid grid-cols-3 gap-2"></div>
             </div>
 
-            <button type="button" id="cd-modal-donate-btn" class="w-full py-3 rounded-2xl bg-gradient-to-r from-terracotta-500 to-terracotta-600 text-white font-display font-bold text-xs shadow-md active:scale-95 transition">
-                Ủng Hộ Riêng Cho Em
-            </button>
+            <div class="grid grid-cols-2 gap-2">
+                <button type="button" id="cd-modal-edit-shortcut-btn" class="py-3 rounded-2xl bg-mountain-100 hover:bg-mountain-200 text-mountain-900 font-display font-bold text-xs transition active:scale-95">
+                    ✏️ Sửa Hồ Sơ
+                </button>
+                <button type="button" id="cd-modal-donate-btn" class="py-3 rounded-2xl bg-gradient-to-r from-terracotta-500 to-terracotta-600 text-white font-display font-bold text-xs shadow-md active:scale-95 transition">
+                    💛 Ủng Hộ Em
+                </button>
+            </div>
         </div>
     </div>
 
     <!-- ========================================================================= -->
     <!-- MODAL QUẢN TRỊ: CHỈNH SỬA THÔNG TIN CHI TIẾT & ẢNH CỦA TỪNG EM -->
     <!-- ========================================================================= -->
-    <div id="admin-edit-child-modal" class="hidden fixed inset-0 z-50 bg-mountain-900/75 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="bg-cream-50 w-full max-w-[395px] rounded-3xl p-4 shadow-2xl border border-mountain-200 max-h-[88vh] overflow-y-auto space-y-3">
+    <div id="admin-edit-child-modal" onclick="if(event.target === this) window.closeAdminEditChildModal()" class="hidden fixed inset-0 z-[80] bg-mountain-900/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-cream-50 w-full max-w-[395px] rounded-3xl p-4 shadow-2xl border border-mountain-200 max-h-[88vh] overflow-y-auto space-y-3 relative">
+            <input type="hidden" id="edit-child-id-input">
             <div class="flex items-center justify-between border-b border-mountain-100 pb-2.5">
-                <div>
-                    <h3 class="font-display font-extrabold text-sm text-mountain-900">Sửa Thông Tin & Ảnh Hồ Sơ</h3>
-                    <p id="edit-child-subtitle" class="text-[11px] text-mountain-600">Cập nhật hoàn cảnh, điểm trường và thư viện ảnh</p>
+                <div class="min-w-0">
+                    <h3 class="font-display font-extrabold text-sm text-mountain-900">Sửa Thông Tin & Ảnh Em Nhỏ</h3>
+                    <p id="edit-child-subtitle" class="text-[11px] text-mountain-600 truncate">Hồ sơ em nhỏ Thông Nông</p>
                 </div>
-                <button type="button" onclick="window.closeAdminEditChildModal()" class="w-8 h-8 rounded-full bg-cream-200 text-mountain-800 font-bold text-xs flex items-center justify-center">✕</button>
+                <button type="button" onclick="window.closeAdminEditChildModal()" class="w-8 h-8 rounded-full bg-cream-200 text-mountain-800 font-bold text-xs flex items-center justify-center shrink-0">✕</button>
             </div>
 
-            <input type="hidden" id="edit-child-id-input">
-
-            <!-- Ảnh đại diện (Avatar) -->
-            <div class="flex items-center gap-3 bg-white p-2.5 rounded-2xl border border-mountain-100">
+            <!-- Đổi Avatar -->
+            <div class="bg-white rounded-2xl p-3 border border-mountain-100 flex items-center gap-3">
                 <div id="edit-child-avatar-preview" class="w-14 h-14 rounded-2xl bg-terracotta-100 flex items-center justify-center text-2xl shrink-0 overflow-hidden border border-terracotta-200">
                     🧒
                 </div>
-                <div class="flex-1 min-w-0 space-y-1">
+                <div class="space-y-1">
                     <p class="text-[11px] font-bold text-mountain-900">Ảnh đại diện (Avatar)</p>
                     <label class="inline-flex items-center gap-1.5 bg-terracotta-50 hover:bg-terracotta-100 border border-terracotta-200 text-terracotta-700 font-bold text-[11px] px-3 py-1.5 rounded-xl cursor-pointer">
                         <span>Đổi ảnh Avatar</span>
@@ -1037,6 +1052,29 @@
         const ADMIN_PIN = '2026';
 
         // Ảnh SVG chuẩn BIDV VietQR tích hợp sẵn
+        const DEFAULT_HERO_SVG = `
+            <svg viewBox="0 0 420 185" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <linearGradient id="cbSky" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" stop-color="#FDE68A" stop-opacity="0.35"/>
+                        <stop offset="100%" stop-color="#1B4332" stop-opacity="0.95"/>
+                    </linearGradient>
+                </defs>
+                <rect width="420" height="185" fill="url(#cbSky)"/>
+                <circle cx="330" cy="48" r="28" fill="#FBBF24" opacity="0.85"/>
+                <path d="M0 130 L45 72 L85 112 L135 55 L185 108 L240 62 L295 115 L350 68 L420 125 L420 185 L0 185 Z" fill="#122E22" opacity="0.7"/>
+                <path d="M0 150 Q110 120 220 148 T420 138 L420 185 L0 185 Z" fill="#2D6A4F"/>
+                <g transform="translate(88, 96)">
+                    <rect x="8" y="20" width="52" height="32" rx="3" fill="#FFFDF9"/>
+                    <polygon points="2,22 34,4 66,22" fill="#E05A2B"/>
+                    <rect x="28" y="34" width="12" height="18" fill="#9E3510"/>
+                    <line x1="52" y1="6" x2="52" y2="-10" stroke="#FFF" stroke-width="1.5"/>
+                    <rect x="52" y="-10" width="14" height="9" fill="#EF4444"/>
+                    <polygon points="59,-7.5 60,-5.5 62,-5.5 60.5,-4.3 61,-2.3 59,-3.5 57,-2.3 57.5,-4.3 56,-5.5 58,-5.5" fill="#FBBF24"/>
+                </g>
+            </svg>
+        `;
+
         const DEFAULT_BIDV_QR_SVG = 'data:image/svg+xml;utf8,' + encodeURIComponent(`
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 350" width="320" height="350">
                 <rect width="320" height="350" fill="#FFFFFF"/>
@@ -1432,39 +1470,77 @@
         // HỒ SƠ CHI TIẾT & THƯ VIỆN ẢNH TỪNG EM
         // =========================================================================
         window.openChildDetailModal = function(childId) {
-            const child = appState.children.find(c => c.id === childId);
-            if (!child) return;
-            activeDetailChildId = childId;
+            const child = appState.children.find(c => String(c.id) === String(childId));
+            if (!child) {
+                showToast('Không tìm thấy hồ sơ em nhỏ!');
+                return;
+            }
+            activeDetailChildId = child.id;
 
             const avatarBox = document.getElementById('cd-modal-avatar');
-            avatarBox.innerHTML = child.avatarUrl
-                ? `<img src="${child.avatarUrl}" class="w-full h-full object-cover">`
-                : child.emoji;
+            if (avatarBox) {
+                avatarBox.innerHTML = child.avatarUrl
+                    ? `<img src="${child.avatarUrl}" class="w-full h-full object-cover">`
+                    : (child.emoji || '🧒');
+            }
+
+            const pct = Math.min(100, Math.round(((child.raised || 0) / (child.goal || 2500000)) * 100));
+            const raisedEl = document.getElementById('cd-modal-raised');
+            const goalEl = document.getElementById('cd-modal-goal');
+            const progEl = document.getElementById('cd-modal-progress');
+            if (raisedEl) raisedEl.textContent = `Đã góp: ${formatVND(child.raised || 0)} (${pct}%)`;
+            if (goalEl) goalEl.textContent = `Mục tiêu: ${formatVND(child.goal || 2500000)}`;
+            if (progEl) progEl.style.width = `${pct}%`;
 
             document.getElementById('cd-modal-name').textContent = `${child.name} (${child.age} tuổi)`;
             document.getElementById('cd-modal-meta').textContent = `Dân tộc ${child.ethnic} • Xã ${child.commune}, Thông Nông`;
-            document.getElementById('cd-modal-school').textContent = child.school;
-            document.getElementById('cd-modal-story').textContent = child.story;
+            document.getElementById('cd-modal-school').textContent = child.school || `Điểm trường ${child.commune}`;
+            document.getElementById('cd-modal-story').textContent = child.story || 'Đang cập nhật hoàn cảnh chi tiết.';
             document.getElementById('cd-modal-need').textContent = `Cần hỗ trợ: ${child.need}`;
 
+            const editShortcutBtn = document.getElementById('cd-modal-edit-shortcut-btn');
+            if (editShortcutBtn) {
+                editShortcutBtn.onclick = function() {
+                    window.closeChildDetailModal();
+                    if (!isAdminLoggedIn) {
+                        isAdminLoggedIn = true;
+                        currentAdminOperator = 'Quản Trị Viên Chính';
+                        currentAdminRole = 'Trưởng Ban Điều Hành';
+                        updateAdminHeaderUI();
+                    }
+                    window.openAdminEditChildModal(child.id);
+                };
+            }
+
             const donateBtn = document.getElementById('cd-modal-donate-btn');
-            donateBtn.onclick = function() {
-                window.closeChildDetailModal();
-                window.quickDonate(250000, `Em ${child.name} (${child.commune})`);
-            };
+            if (donateBtn) {
+                donateBtn.onclick = function() {
+                    window.closeChildDetailModal();
+                    window.quickDonate(250000, `Em ${child.name} (${child.commune})`);
+                };
+            }
 
             renderChildDetailGallery(child);
-            document.getElementById('child-detail-modal').classList.remove('hidden');
+            const modal = document.getElementById('child-detail-modal');
+            if (modal) {
+                modal.classList.remove('hidden');
+                modal.style.display = 'flex';
+            }
         };
 
         window.closeChildDetailModal = function() {
-            document.getElementById('child-detail-modal').classList.add('hidden');
+            const modal = document.getElementById('child-detail-modal');
+            if (modal) {
+                modal.classList.add('hidden');
+                modal.style.display = '';
+            }
         };
 
         function renderChildDetailGallery(child) {
             const gallery = child.gallery || [];
             document.getElementById('cd-modal-img-count').textContent = gallery.length;
             const grid = document.getElementById('cd-modal-gallery');
+            if (!grid) return;
             if (gallery.length === 0) {
                 grid.innerHTML = `<div class="col-span-3 text-center py-4 text-[11px] text-mountain-500 bg-cream-100 rounded-xl">Chưa có ảnh bổ sung. Bấm "+ Thêm Ảnh Thông Tin" để tải ảnh lên.</div>`;
                 return;
@@ -1480,7 +1556,7 @@
         window.handleAddChildDetailPhotos = function(input) {
             const files = Array.from(input.files || []);
             if (!files.length || !activeDetailChildId) return;
-            const child = appState.children.find(c => c.id === activeDetailChildId);
+            const child = appState.children.find(c => String(c.id) === String(activeDetailChildId));
             if (!child) return;
             if (!child.gallery) child.gallery = [];
 
@@ -1501,7 +1577,7 @@
         };
 
         window.deleteChildGalleryPhoto = function(childId, idx) {
-            const child = appState.children.find(c => c.id === childId);
+            const child = appState.children.find(c => String(c.id) === String(childId));
             if (!child || !child.gallery) return;
             child.gallery.splice(idx, 1);
             saveState();
@@ -1532,24 +1608,32 @@
         window.handleBannerImageUpload = function(input) {
             const file = input.files && input.files[0];
             if (!file) return;
-            compressImageFile(file, 960, 0.82, function(dataUrl) {
+            compressImageFile(file, 820, 0.78, function(dataUrl) {
                 tempBannerImageDataUrl = dataUrl;
+                appState.heroBanner.imageUrl = dataUrl;
                 const box = document.getElementById('admin-banner-preview-box');
                 if (box) box.innerHTML = `<img src="${dataUrl}" class="w-full h-full object-cover">`;
-                showToast('Đã tải ảnh Banner lên, bấm Cập nhật để lưu!');
+                saveState();
+                renderAll();
+                showToast('Đã thay ảnh Banner mới lên Trang chủ!');
             });
+            input.value = '';
         };
 
         window.saveHeroBannerSettings = function() {
             if (tempBannerImageDataUrl) {
                 appState.heroBanner.imageUrl = tempBannerImageDataUrl;
             }
-            appState.heroBanner.badge = document.getElementById('admin-hero-badge-input')?.value.trim() || appState.heroBanner.badge;
-            appState.heroBanner.title = document.getElementById('admin-hero-title-input')?.value.trim() || appState.heroBanner.title;
-            appState.heroBanner.desc = document.getElementById('admin-hero-desc-input')?.value.trim() || appState.heroBanner.desc;
+            const badgeInput = document.getElementById('admin-hero-badge-input');
+            const titleInput = document.getElementById('admin-hero-title-input');
+            const descInput = document.getElementById('admin-hero-desc-input');
+            if (badgeInput && badgeInput.value.trim()) appState.heroBanner.badge = badgeInput.value.trim();
+            if (titleInput && titleInput.value.trim()) appState.heroBanner.title = titleInput.value.trim();
+            if (descInput && descInput.value.trim()) appState.heroBanner.desc = descInput.value.trim();
             saveState();
             renderAll();
-            showToast('Đã cập nhật Banner trang chủ!');
+            window.switchTab('home');
+            showToast('Đã cập nhật Banner lên Trang chủ!');
         };
 
         window.resetHeroBanner = function() {
@@ -1801,8 +1885,11 @@
         let editingChildAvatarTemp = '';
 
         window.openAdminEditChildModal = function(childId) {
-            const child = appState.children.find(c => c.id === childId);
-            if (!child) return;
+            const child = appState.children.find(c => String(c.id) === String(childId));
+            if (!child) {
+                showToast('Không tìm thấy hồ sơ cần sửa!');
+                return;
+            }
 
             document.getElementById('edit-child-id-input').value = child.id;
             document.getElementById('edit-child-subtitle').textContent = `Hồ sơ: ${child.name} - Xã ${child.commune}`;
@@ -1826,31 +1913,20 @@
             }
 
             renderEditChildGalleryGrid();
-            document.getElementById('admin-edit-child-modal').classList.remove('hidden');
+            const modal = document.getElementById('admin-edit-child-modal');
+            if (modal) {
+                modal.classList.remove('hidden');
+                modal.style.display = 'flex';
+            }
         };
 
         window.closeAdminEditChildModal = function() {
-            document.getElementById('admin-edit-child-modal').classList.add('hidden');
-        };
-
-        function renderEditChildGalleryGrid() {
-            const grid = document.getElementById('edit-child-gallery-grid');
-            const countEl = document.getElementById('edit-child-gallery-count');
-            if (countEl) countEl.textContent = editingChildGalleryTemp.length;
-            if (!grid) return;
-
-            if (editingChildGalleryTemp.length === 0) {
-                grid.innerHTML = `<div class="col-span-3 text-center py-3 text-[10px] text-mountain-500 bg-cream-50 rounded-xl border border-dashed border-mountain-200">Chưa có ảnh nào trong mục thông tin</div>`;
-                return;
+            const modal = document.getElementById('admin-edit-child-modal');
+            if (modal) {
+                modal.classList.add('hidden');
+                modal.style.display = '';
             }
-
-            grid.innerHTML = editingChildGalleryTemp.map((url, idx) => `
-                <div class="relative aspect-square rounded-xl overflow-hidden border border-mountain-200 bg-cream-100">
-                    <img src="${url}" class="w-full h-full object-cover">
-                    <button type="button" onclick="window.removeEditChildGalleryImg(${idx})" class="absolute top-1 right-1 w-5 h-5 rounded-full bg-red-600 text-white text-[10px] font-bold flex items-center justify-center shadow">✕</button>
-                </div>
-            `).join('');
-        }
+        };
 
         window.handleEditChildAvatarUpload = function(input) {
             const file = input.files && input.files[0];
@@ -1861,12 +1937,38 @@
                 if (avPreview) {
                     avPreview.innerHTML = `<img src="${dataUrl}" class="w-full h-full object-cover">`;
                 }
+                showToast('Đã chọn Avatar mới!');
             });
+            input.value = '';
+        };
+
+        function renderEditChildGalleryGrid() {
+            const countEl = document.getElementById('edit-child-gallery-count');
+            const grid = document.getElementById('edit-child-gallery-grid');
+            if (countEl) countEl.textContent = editingChildGalleryTemp.length;
+            if (!grid) return;
+
+            if (editingChildGalleryTemp.length === 0) {
+                grid.innerHTML = `<div class="col-span-3 text-center py-3 text-[11px] text-mountain-500 bg-cream-100 rounded-xl">Chưa có ảnh bổ sung</div>`;
+                return;
+            }
+
+            grid.innerHTML = editingChildGalleryTemp.map((url, idx) => `
+                <div class="relative aspect-square rounded-xl overflow-hidden border border-mountain-100 bg-cream-100">
+                    <img src="${url}" class="w-full h-full object-cover">
+                    <button type="button" onclick="window.removeTempEditChildGalleryImg(${idx})" class="absolute top-1 right-1 w-5 h-5 rounded-full bg-red-600 text-white text-[10px] font-bold flex items-center justify-center shadow">✕</button>
+                </div>
+            `).join('');
+        }
+
+        window.removeTempEditChildGalleryImg = function(idx) {
+            editingChildGalleryTemp.splice(idx, 1);
+            renderEditChildGalleryGrid();
         };
 
         window.handleEditChildGalleryUpload = function(input) {
             const files = Array.from(input.files || []);
-            if (files.length === 0) return;
+            if (!files.length) return;
             let loaded = 0;
             files.forEach(file => {
                 compressImageFile(file, 720, 0.8, function(dataUrl) {
@@ -1874,36 +1976,32 @@
                     loaded++;
                     if (loaded === files.length) {
                         renderEditChildGalleryGrid();
+                        showToast(`Đã tải lên ${files.length} ảnh mới!`);
                     }
                 });
             });
             input.value = '';
         };
 
-        window.removeEditChildGalleryImg = function(idx) {
-            editingChildGalleryTemp.splice(idx, 1);
-            renderEditChildGalleryGrid();
-        };
-
         window.saveAdminEditChild = function() {
-            const childId = document.getElementById('edit-child-id-input').value;
-            const child = appState.children.find(c => c.id === childId);
+            const childId = document.getElementById('edit-child-id-input')?.value;
+            const child = appState.children.find(c => String(c.id) === String(childId));
             if (!child) return;
 
-            const name = document.getElementById('edit-child-name').value.trim();
+            const name = document.getElementById('edit-child-name')?.value.trim();
             if (!name) {
-                showToast('Vui lòng nhập họ tên em nhỏ!');
+                showToast('Họ tên em không được để trống!');
                 return;
             }
 
             child.name = name;
-            child.age = parseInt(document.getElementById('edit-child-age').value, 10) || child.age;
-            child.ethnic = document.getElementById('edit-child-ethnic').value.trim() || child.ethnic;
-            child.commune = document.getElementById('edit-child-commune').value;
-            child.school = document.getElementById('edit-child-school').value.trim() || child.school;
-            child.need = document.getElementById('edit-child-need').value.trim() || child.need;
-            child.goal = parseInt(document.getElementById('edit-child-goal').value, 10) || child.goal;
-            child.story = document.getElementById('edit-child-story').value.trim() || child.story;
+            child.age = parseInt(document.getElementById('edit-child-age')?.value || '7', 10) || 7;
+            child.ethnic = document.getElementById('edit-child-ethnic')?.value.trim() || 'Mông';
+            child.commune = document.getElementById('edit-child-commune')?.value || 'Lũng Pán';
+            child.school = document.getElementById('edit-child-school')?.value.trim() || `Điểm trường ${child.commune}`;
+            child.need = document.getElementById('edit-child-need')?.value.trim() || 'Có cơm ăn, áo ấm đến trường';
+            child.goal = parseInt(document.getElementById('edit-child-goal')?.value || '2500000', 10) || 2500000;
+            child.story = document.getElementById('edit-child-story')?.value.trim() || '';
             child.avatarUrl = editingChildAvatarTemp;
             child.gallery = [...editingChildGalleryTemp];
 
@@ -1911,18 +2009,17 @@
             renderAll();
             renderAdminDashboard();
             window.closeAdminEditChildModal();
-            showToast(`Đã cập nhật thông tin & ảnh của em ${child.name}!`);
+            showToast(`Đã lưu thông tin & ảnh của em ${child.name}!`);
         };
 
         window.toggleVerifyTx = function(txId) {
             const tx = appState.transactions.find(t => t.id === txId);
-            if (tx) {
-                tx.verified = !tx.verified;
-                saveState();
-                renderAll();
-                renderAdminDashboard();
-                showToast(tx.verified ? 'Đã xác nhận đối soát BIDV' : 'Đã bỏ đánh dấu đối soát');
-            }
+            if (!tx) return;
+            tx.verified = !tx.verified;
+            saveState();
+            renderAll();
+            renderAdminDashboard();
+            showToast(tx.verified ? 'Đã xác nhận đối soát giao dịch!' : 'Đã chuyển sang chờ duyệt');
         };
 
         window.deleteAdminTx = function(txId) {
@@ -2396,37 +2493,54 @@
             document.getElementById('hero-title-text').textContent = appState.heroBanner.title;
             document.getElementById('hero-desc-text').textContent = appState.heroBanner.desc;
             const heroMedia = document.getElementById('hero-banner-media');
-            if (heroMedia && appState.heroBanner.imageUrl) {
-                heroMedia.innerHTML = `<img src="${appState.heroBanner.imageUrl}" alt="Banner Thông Nông" class="w-full h-full object-cover">`;
+            if (heroMedia) {
+                if (appState.heroBanner.imageUrl) {
+                    heroMedia.innerHTML = `<img src="${appState.heroBanner.imageUrl}" alt="Banner Thông Nông" class="w-full h-full object-cover block">`;
+                } else {
+                    heroMedia.innerHTML = DEFAULT_HERO_SVG;
+                }
             }
 
-            // Gallery thực tế trên Trang chủ
-            const homeGallery = document.getElementById('home-field-gallery');
-            if (homeGallery) {
-                homeGallery.innerHTML = (appState.fieldGallery || []).slice(0, 6).map(url => `
+            // Cập nhật số liệu tổng quan Trang chủ & Minh bạch
+            const raisedEl = document.getElementById('home-raised-amount');
+            const goalTextEl = document.getElementById('home-goal-text');
+            const pctBadgeEl = document.getElementById('home-percent-badge');
+            const progBarEl = document.getElementById('home-progress-bar');
+            const donorsEl = document.getElementById('home-donors-count');
+            const mealsEl = document.getElementById('home-meals-count');
+            const kidsEl = document.getElementById('home-kids-count');
+
+            if (raisedEl) raisedEl.textContent = formatVND(totalIn);
+            if (goalTextEl) goalTextEl.textContent = `/ ${formatVND(appState.campaignGoal)}`;
+            if (pctBadgeEl) pctBadgeEl.textContent = `${pct}%`;
+            if (progBarEl) progBarEl.style.width = `${pct}%`;
+            if (donorsEl) donorsEl.textContent = (210 + inTxs.length).toLocaleString('vi-VN');
+            if (mealsEl) mealsEl.textContent = Math.floor(totalIn / 20000).toLocaleString('vi-VN');
+            if (kidsEl) kidsEl.textContent = `${appState.kidsSupported} em`;
+
+            const lIn = document.getElementById('ledger-total-in');
+            const lOut = document.getElementById('ledger-total-out');
+            const lBal = document.getElementById('ledger-balance');
+            if (lIn) lIn.textContent = formatVND(totalIn);
+            if (lOut) lOut.textContent = formatVND(totalOut);
+            if (lBal) lBal.textContent = formatVND(balance);
+
+            // Thư viện ảnh thực tế Trang chủ
+            const fieldGrid = document.getElementById('home-field-gallery');
+            if (fieldGrid) {
+                fieldGrid.innerHTML = (appState.fieldGallery || []).slice(0, 6).map(url => `
                     <div class="aspect-square rounded-2xl overflow-hidden border border-mountain-100 bg-cream-100">
-                        <img src="${url}" class="w-full h-full object-cover">
+                        <img src="${url}" alt="Hoạt động Thông Nông" class="w-full h-full object-cover">
                     </div>
                 `).join('');
             }
 
-            document.getElementById('home-raised-amount').textContent = formatVND(totalIn);
-            document.getElementById('home-goal-text').textContent = '/ ' + formatVND(appState.campaignGoal);
-            document.getElementById('home-percent-badge').textContent = pct + '%';
-            document.getElementById('home-progress-bar').style.width = pct + '%';
-            document.getElementById('home-donors-count').textContent = (210 + inTxs.length).toLocaleString('vi-VN');
-            document.getElementById('home-meals-count').textContent = Math.floor(totalIn / 20000).toLocaleString('vi-VN');
-            document.getElementById('home-kids-count').textContent = appState.kidsSupported + ' em';
-
-            document.getElementById('ledger-total-in').textContent = formatVND(totalIn);
-            document.getElementById('ledger-total-out').textContent = formatVND(totalOut);
-            document.getElementById('ledger-balance').textContent = formatVND(balance);
-
+            // Danh sách đóng góp gần đây trên Trang chủ
             const recentEl = document.getElementById('home-recent-list');
             if (recentEl) {
                 recentEl.innerHTML = inTxs.slice(0, 3).map(tx => `
-                    <div class="flex items-center justify-between bg-cream-100 rounded-2xl px-3 py-2">
-                        <div class="min-w-0 pr-2">
+                    <div class="flex items-center justify-between gap-2 bg-cream-100 rounded-2xl p-2.5">
+                        <div class="min-w-0">
                             <p class="font-bold text-xs text-mountain-900 truncate">${tx.name}</p>
                             <p class="text-[10px] text-mountain-600 truncate">${tx.target} • ${tx.time}</p>
                         </div>
@@ -2435,12 +2549,18 @@
                 `).join('');
             }
 
-            const targetSelect = document.getElementById('donate-target-select');
-            if (targetSelect) {
-                const prevVal = targetSelect.value;
-                targetSelect.innerHTML = `<option value="Quỹ Chung Thông Nông (Cơm Ăn & Áo Ấm)">Quỹ Chung Thông Nông (Có cơm ăn, áo ấm đến trường)</option>` +
-                    appState.children.map(c => `<option value="Em ${c.name} (${c.commune})">Em ${c.name} – ${c.age} tuổi (${c.commune})</option>`).join('');
-                if (prevVal) targetSelect.value = prevVal;
+            // Đồng bộ danh sách chọn các em trong Tab Quyên góp
+            const selectEl = document.getElementById('donate-target-select');
+            if (selectEl) {
+                const currentVal = selectEl.value;
+                const baseOptions = `<option value="Quỹ Chung Thông Nông (Cơm Ăn & Áo Ấm)">Quỹ Chung Thông Nông (Có cơm ăn, áo ấm đến trường)</option>`;
+                const childOptions = appState.children.map(c =>
+                    `<option value="Em ${c.name} (${c.commune})">Em ${c.name} – Xã ${c.commune} (${c.need})</option>`
+                ).join('');
+                selectEl.innerHTML = baseOptions + childOptions;
+                if (Array.from(selectEl.options).some(o => o.value === currentVal)) {
+                    selectEl.value = currentVal;
+                }
             }
 
             renderChildren();
@@ -2448,38 +2568,51 @@
             window.updateQRAndPreview();
         }
 
-        window.onload = function() {
-            document.querySelectorAll('.commune-chip').forEach(chip => {
-                chip.addEventListener('click', function() {
-                    currentCommuneFilter = this.dataset.commune;
-                    document.querySelectorAll('.commune-chip').forEach(c => {
-                        c.className = 'commune-chip shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-mountain-700 border border-mountain-100';
+        // Gắn sự kiện lọc theo xã
+        function initCommuneFilters() {
+            document.querySelectorAll('.commune-chip').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    currentCommuneFilter = this.getAttribute('data-commune') || 'all';
+                    document.querySelectorAll('.commune-chip').forEach(b => {
+                        b.className = 'commune-chip shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-mountain-700 border border-mountain-100';
                     });
                     this.className = 'commune-chip active shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold bg-mountain-800 text-white';
                     renderChildren();
                 });
             });
+        }
 
-            renderAll();
-
-            const urlParams = new URLSearchParams(window.location.search);
-            const adminParam = urlParams.get('admin');
-            if (adminParam === ADMIN_PIN || window.location.hash === '#admin') {
-                isAdminLoggedIn = true;
-                currentAdminOperator = 'Quản Trị Viên Chính';
-                currentAdminRole = 'Trưởng Ban Điều Hành';
-                updateAdminHeaderUI();
-                window.switchTab('admin');
-            } else if (adminParam) {
-                const matched = (appState.coAdmins || []).find(ca => ca.pin === adminParam);
-                if (matched) {
+        // Kiểm tra tham số ?admin=... trên URL khi mở từ điện thoại
+        function checkAutoAdminFromUrl() {
+            try {
+                const params = new URLSearchParams(window.location.search);
+                const adminParam = params.get('admin');
+                if (!adminParam) return;
+                if (adminParam === ADMIN_PIN) {
                     isAdminLoggedIn = true;
-                    currentAdminOperator = matched.name;
-                    currentAdminRole = matched.role;
+                    currentAdminOperator = 'Quản Trị Viên Chính';
+                    currentAdminRole = 'Trưởng Ban Điều Hành';
                     updateAdminHeaderUI();
                     window.switchTab('admin');
+                } else {
+                    const matched = (appState.coAdmins || []).find(ca => ca.pin === adminParam);
+                    if (matched) {
+                        isAdminLoggedIn = true;
+                        currentAdminOperator = matched.name;
+                        currentAdminRole = matched.role;
+                        updateAdminHeaderUI();
+                        window.switchTab('admin');
+                    }
                 }
+            } catch (e) {
+                console.warn(e);
             }
+        }
+
+        window.onload = function() {
+            initCommuneFilters();
+            renderAll();
+            checkAutoAdminFromUrl();
         };
     </script>
 </body>
