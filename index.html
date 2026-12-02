@@ -1324,9 +1324,43 @@
             return null;
         }
 
+        function mergeRemoteState(remoteState) {
+            if (!remoteState || remoteState.sender === deviceClientId) return false;
+            appState = Object.assign({}, appState, remoteState);
+            if (remoteState.bannerBadge !== undefined || remoteState.bannerTitle !== undefined || remoteState.bannerSubtitle !== undefined) {
+                appState.banner = Object.assign({}, appState.banner || {}, {
+                    badge: remoteState.bannerBadge || (appState.banner && appState.banner.badge),
+                    title: remoteState.bannerTitle || (appState.banner && appState.banner.title),
+                    subtitle: remoteState.bannerSubtitle || (appState.banner && appState.banner.subtitle)
+                });
+            }
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+            renderAll();
+            return true;
+        }
+
         async function pushStateToCloud() {
             const dot = document.getElementById('sync-status-dot');
             try {
+                const compactPayload = {
+                    sender: deviceClientId,
+                    updatedAt: appState.updatedAt,
+                    raisedAmount: appState.raisedAmount,
+                    targetAmount: appState.targetAmount,
+                    donorCount: appState.donorCount,
+                    kidsSupportedCount: appState.kidsSupportedCount,
+                    contactPhone: appState.contactPhone,
+                    contactEmail: appState.contactEmail,
+                    bannerBadge: appState.banner && appState.banner.badge,
+                    bannerTitle: appState.banner && appState.banner.title,
+                    bannerSubtitle: appState.banner && appState.banner.subtitle
+                };
+                await fetch(SYNC_ROOM_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(compactPayload)
+                });
+
                 const slimPayload = {
                     sender: deviceClientId,
                     updatedAt: appState.updatedAt,
@@ -1385,10 +1419,7 @@
                         if (!lines[i]) continue;
                         const msgObj = JSON.parse(lines[i]);
                         const remoteState = await unpackNtfyState(msgObj);
-                        if (remoteState && remoteState.updatedAt && remoteState.updatedAt > (appState.updatedAt || 0)) {
-                            appState = Object.assign({}, appState, remoteState);
-                            localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
-                            renderAll();
+                        if (mergeRemoteState(remoteState)) {
                             break;
                         }
                     }
@@ -1402,10 +1433,7 @@
                         const packet = JSON.parse(event.data);
                         const incoming = await unpackNtfyState(packet);
                         if (incoming) {
-                            if (incoming && incoming.sender !== deviceClientId && incoming.updatedAt > (appState.updatedAt || 0)) {
-                                appState = Object.assign({}, appState, incoming);
-                                localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
-                                renderAll();
+                            if (mergeRemoteState(incoming)) {
                                 showToast('🔄 Đã tự động đồng bộ dữ liệu mới từ thiết bị khác!');
                             }
                         }
@@ -1425,10 +1453,7 @@
                             if (!lines[i]) continue;
                             const packet = JSON.parse(lines[i]);
                             const incoming = await unpackNtfyState(packet);
-                            if (incoming && incoming.updatedAt && incoming.updatedAt > (appState.updatedAt || 0)) {
-                                appState = Object.assign({}, appState, incoming);
-                                localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
-                                renderAll();
+                            if (mergeRemoteState(incoming)) {
                                 showToast('🔄 Đã tự động đồng bộ dữ liệu mới!');
                                 break;
                             }
