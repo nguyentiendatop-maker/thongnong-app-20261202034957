@@ -296,13 +296,12 @@
                     <span id="children-total-badge" class="px-2.5 py-1 rounded-full bg-terracotta-100 text-terracotta-700 font-bold text-xs">6 hồ sơ</span>
                 </div>
 
-                <!-- Lọc theo xã ở Thông Nông -->
-                <div id="commune-filter-bar" class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1">
-                    <button type="button" onclick="filterCommune('all')" data-commune="all" class="commune-chip active shrink-0 px-3 py-1.5 rounded-full text-xs font-bold bg-mountain-800 text-white">Tất cả xã</button>
-                    <button type="button" onclick="filterCommune('Lũng Pán')" data-commune="Lũng Pán" class="commune-chip shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold bg-white text-mountain-700 border border-terracotta-100">Lũng Pán</button>
-                    <button type="button" onclick="filterCommune('Cần Yên')" data-commune="Cần Yên" class="commune-chip shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold bg-white text-mountain-700 border border-terracotta-100">Cần Yên</button>
-                    <button type="button" onclick="filterCommune('Đa Thông')" data-commune="Đa Thông" class="commune-chip shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold bg-white text-mountain-700 border border-terracotta-100">Đa Thông</button>
-                    <button type="button" onclick="filterCommune('Lương Thông')" data-commune="Lương Thông" class="commune-chip shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold bg-white text-mountain-700 border border-terracotta-100">Lương Thông</button>
+                <!-- Menu sổ xuống lọc theo tất cả các bản/xã ở Thông Nông -->
+                <div class="bg-white rounded-2xl p-2.5 border border-terracotta-100 shadow-2xs flex items-center gap-2">
+                    <span class="text-xs font-extrabold text-mountain-800 shrink-0 pl-1">📍 Chọn bản/xã:</span>
+                    <select id="commune-filter-select" onchange="filterCommune(this.value)" class="flex-1 px-3 py-2 rounded-xl bg-cream border border-terracotta-200 text-xs font-bold text-mountain-900 focus:outline-none focus:border-terracotta-500">
+                        <option value="all">Tất cả các bản / xã tại Thông Nông</option>
+                    </select>
                 </div>
 
                 <!-- Danh sách thẻ hồ sơ các em -->
@@ -606,20 +605,26 @@
                 <div class="grid grid-cols-5 gap-1 px-3 py-2 bg-white border-b border-mountain-100 shrink-0">
                     <button type="button" onclick="switchAdminTab('banner')" data-admintab="banner" class="admin-subtab active py-1.5 rounded-xl bg-mountain-900 text-white text-[10px] font-extrabold">Banner</button>
                     <button type="button" onclick="switchAdminTab('fund')" data-admintab="fund" class="admin-subtab py-1.5 rounded-xl bg-mountain-50 text-mountain-700 text-[10px] font-bold">Quỹ & Chi</button>
-                    <button type="button" onclick="switchAdminTab('kids')" data-admintab="kids" class="admin-subtab py-1.5 rounded-xl bg-mountain-50 text-mountain-700 text-[10px] font-bold">Các Em</button>
+                    <button type="button" onclick="switchAdminTab('kids')" data-admintab="kids" class="admin-subtab py-1.5 rounded-xl bg-terracotta-50 text-terracotta-700 border border-terracotta-200 text-[10px] font-extrabold">Các Em</button>
                     <button type="button" onclick="switchAdminTab('tx')" data-admintab="tx" class="admin-subtab py-1.5 rounded-xl bg-mountain-50 text-mountain-700 text-[10px] font-bold">Sao Kê</button>
                     <button type="button" onclick="switchAdminTab('share')" data-admintab="share" class="admin-subtab py-1.5 rounded-xl bg-mountain-50 text-mountain-700 text-[10px] font-bold">Bảo Mật</button>
                 </div>
 
-                <!-- Nội dung từng Tab Quản trị -->
-                <div class="flex-1 overflow-y-auto p-4 space-y-4">
+                <!-- Thanh truy cập nhanh Thêm Mới Em Nhỏ luôn hiển thị ở mọi tab Quản trị -->
+                <div class="px-3 py-1.5 bg-terracotta-50 border-b border-terracotta-100 flex items-center justify-between gap-2 shrink-0">
+                    <span class="text-[10px] font-bold text-terracotta-800 truncate">Quản lý danh sách & hồ sơ các em Thông Nông</span>
+                    <button type="button" onclick="jumpToAddNewChildForm()" class="shrink-0 px-2.5 py-1 rounded-lg bg-terracotta-500 hover:bg-terracotta-600 text-white text-[10px] font-extrabold shadow-xs active:scale-95 transition">
+                        + Thêm Em Mới Ngay
+                    </button>
+                </div>
 
-                    <!-- SUBTAB 1: BANNER & HÌNH ẢNH ĐIỂM TRƯỜNG -->
+                <!-- Nội dung cuộn của Bảng Quản Trị -->
+                <div id="admin-scroll-body" class="flex-1 overflow-y-auto p-3.5 space-y-4">
                     <div id="admin-panel-banner" class="admin-panel space-y-3.5">
-                        <div class="bg-white rounded-2xl p-3.5 border border-mountain-100 space-y-3">
+                        <div class="bg-white rounded-2xl p-3.5 border border-mountain-100 space-y-2.5">
                             <div class="flex items-center justify-between">
-                                <h4 class="font-extrabold text-xs text-mountain-900">1. Chỉnh Sửa Banner Trang Chủ</h4>
-                                <button type="button" onclick="resetDefaultBanner()" class="text-[10px] font-bold text-terracotta-600 underline">Khôi phục mặc định</button>
+                                <h4 class="font-extrabold text-xs text-mountain-900">1. Ảnh & Nội Dung Banner Chính</h4>
+                                <button type="button" onclick="resetAdminBannerImage()" class="text-[10px] font-bold text-terracotta-600 hover:underline">Mặc định</button>
                             </div>
 
                             <div class="relative h-32 rounded-2xl overflow-hidden bg-mountain-900 border border-mountain-200">
@@ -726,39 +731,32 @@
                                     <div class="flex items-center gap-2.5">
                                         <img id="new-child-avatar-preview" src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Crect width='80' height='80' rx='40' fill='%23FAE5D8'/%3E%3Ccircle cx='40' cy='31' r='14' fill='%23E06D3B'/%3E%3Cpath d='M16 70c4-15 44-15 48 0' fill='%23274940'/%3E%3C/svg%3E" alt="Avatar" class="w-12 h-12 rounded-full object-cover border-2 border-terracotta-300 bg-white">
                                         <div>
-                                            <p class="text-[11px] font-bold text-mountain-900">Ảnh đại diện (Avatar)</p>
-                                            <p class="text-[10px] text-mountain-500">Chụp hoặc chọn từ thư viện</p>
+                                            <p class="text-[11px] font-extrabold text-mountain-900">Ảnh đại diện (Avatar)</p>
+                                            <p class="text-[10px] text-mountain-500">Chọn ảnh chân dung của em</p>
                                         </div>
                                     </div>
-                                    <label class="px-3 py-2 rounded-xl bg-terracotta-500 text-white font-bold text-[10px] cursor-pointer shadow-xs active:scale-95 transition">
-                                        📷 Chọn Avatar
+                                    <label class="px-2.5 py-1.5 rounded-xl bg-mountain-800 text-white text-[10px] font-bold cursor-pointer shrink-0">
+                                        Chọn Avatar
                                         <input type="file" accept="image/*" onchange="handleNewChildAvatarUpload(event)" class="hidden">
                                     </label>
                                 </div>
 
                                 <div class="grid grid-cols-2 gap-2">
                                     <div>
-                                        <label class="block text-[10px] font-bold text-mountain-600 mb-0.5">Họ tên em *</label>
-                                        <input type="text" id="new-child-name" placeholder="VD: Giàng A Páo" class="w-full px-3 py-2 rounded-xl border border-mountain-200 text-xs font-bold">
+                                        <label class="block text-[10px] font-bold text-mountain-600 mb-0.5">Họ và tên em *</label>
+                                        <input type="text" id="new-child-name" placeholder="VD: Vàng Thị Hoa" class="w-full px-3 py-2 rounded-xl border border-mountain-200 text-xs font-bold">
                                     </div>
                                     <div>
                                         <label class="block text-[10px] font-bold text-mountain-600 mb-0.5">Tuổi</label>
-                                        <input type="number" id="new-child-age" value="8" placeholder="VD: 8" class="w-full px-3 py-2 rounded-xl border border-mountain-200 text-xs">
+                                        <input type="number" id="new-child-age" value="8" min="3" max="16" class="w-full px-3 py-2 rounded-xl border border-mountain-200 text-xs font-bold">
                                     </div>
                                     <div>
                                         <label class="block text-[10px] font-bold text-mountain-600 mb-0.5">Dân tộc</label>
-                                        <input type="text" id="new-child-ethnic" value="Dân tộc Mông" placeholder="Mông, Dao, Nùng..." class="w-full px-3 py-2 rounded-xl border border-mountain-200 text-xs">
+                                        <input type="text" id="new-child-ethnic" value="Dân tộc Mông" placeholder="Mông / Dao / Nùng" class="w-full px-3 py-2 rounded-xl border border-mountain-200 text-xs">
                                     </div>
                                     <div>
-                                        <label class="block text-[10px] font-bold text-mountain-600 mb-0.5">Xã (Thông Nông)</label>
-                                        <select id="new-child-commune" class="w-full px-3 py-2 rounded-xl border border-mountain-200 text-xs font-semibold">
-                                            <option value="Lũng Pán">Xã Lũng Pán</option>
-                                            <option value="Cần Yên">Xã Cần Yên</option>
-                                            <option value="Đa Thông">Xã Đa Thông</option>
-                                            <option value="Lương Thông">Xã Lương Thông</option>
-                                            <option value="Thanh Long">Xã Thanh Long</option>
-                                            <option value="Ngọc Động">Xã Ngọc Động</option>
-                                        </select>
+                                        <label class="block text-[10px] font-bold text-mountain-600 mb-0.5">Bản / Xã (Thông Nông)</label>
+                                        <input type="text" id="new-child-commune" list="thong-nong-villages-datalist" placeholder="Chọn hoặc gõ tên bản/xã..." class="w-full px-3 py-2 rounded-xl border border-mountain-200 text-xs font-semibold">
                                     </div>
                                     <div>
                                         <label class="block text-[10px] font-bold text-mountain-600 mb-0.5">Nhu cầu hỗ trợ</label>
@@ -766,111 +764,97 @@
                                     </div>
                                     <div>
                                         <label class="block text-[10px] font-bold text-mountain-600 mb-0.5">Mục tiêu quỹ (VNĐ)</label>
-                                        <input type="number" id="new-child-goal" value="1500000" placeholder="1500000" class="w-full px-3 py-2 rounded-xl border border-mountain-200 text-xs font-bold">
+                                        <input type="number" id="new-child-goal" value="1500000" step="100000" class="w-full px-3 py-2 rounded-xl border border-mountain-200 text-xs font-bold">
                                     </div>
                                 </div>
 
                                 <div>
-                                    <label class="block text-[10px] font-bold text-mountain-600 mb-0.5">Câu chuyện hoàn cảnh & điểm trường</label>
-                                    <textarea id="new-child-story" rows="2" placeholder="Mô tả hoàn cảnh gia đình, quãng đường đến trường..." class="w-full px-3 py-2 rounded-xl border border-mountain-200 text-xs"></textarea>
+                                    <label class="block text-[10px] font-bold text-mountain-600 mb-0.5">Hoàn cảnh & điểm trường</label>
+                                    <textarea id="new-child-story" rows="2" placeholder="Nhập hoàn cảnh gia đình, đường đến trường của em..." class="w-full px-3 py-2 rounded-xl border border-mountain-200 text-xs"></textarea>
                                 </div>
 
-                                <div class="flex items-center justify-between bg-mountain-50/70 px-3 py-2 rounded-xl border border-mountain-100">
-                                    <span id="new-child-gallery-count" class="text-[11px] font-semibold text-mountain-700">Ảnh thông tin kèm theo: 0 ảnh</span>
-                                    <label class="px-2.5 py-1 rounded-lg bg-mountain-800 text-white text-[10px] font-bold cursor-pointer">
-                                        + Thêm Ảnh Hoàn Cảnh
-                                        <input type="file" accept="image/*" multiple onchange="handleNewChildGalleryUpload(event)" class="hidden">
-                                    </label>
+                                <div class="space-y-1.5">
+                                    <div class="flex items-center justify-between">
+                                        <span class="text-[10px] font-bold text-mountain-700">Ảnh kèm trong mục thông tin (<span id="new-child-gallery-count">0</span> ảnh)</span>
+                                        <label class="px-2.5 py-1 rounded-lg bg-terracotta-50 text-terracotta-700 border border-terracotta-200 text-[10px] font-bold cursor-pointer">
+                                            + Chọn Nhiều Ảnh
+                                            <input type="file" accept="image/*" multiple onchange="handleNewChildGalleryUpload(event)" class="hidden">
+                                        </label>
+                                    </div>
+                                    <div id="new-child-gallery-preview" class="flex gap-1.5 overflow-x-auto no-scrollbar"></div>
                                 </div>
 
-                                <button type="button" onclick="addAdminChild()" class="w-full py-3 rounded-xl bg-gradient-to-r from-terracotta-500 to-sun-500 text-white font-extrabold text-xs shadow-md active:scale-95 transition">
+                                <button type="button" onclick="addAdminChild()" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-terracotta-500 to-sun-500 text-white font-extrabold text-xs shadow-sm active:scale-95 transition">
                                     + Lưu & Thêm Em Vào Danh Sách
                                 </button>
                             </div>
                         </div>
 
-                        <div class="flex items-center justify-between pt-1">
-                            <div>
-                                <h4 class="font-extrabold text-xs text-mountain-900">Danh Sách Hồ Sơ Đang Kêu Gọi (<span id="admin-kids-count-badge">4</span>)</h4>
-                                <p class="text-[10px] text-mountain-500">Bấm "Sửa & Ảnh" để cập nhật thông tin, Avatar & thư viện ảnh</p>
+                        <!-- Danh sách tất cả các em hiện có -->
+                        <div class="bg-white rounded-2xl p-3.5 border border-mountain-100 space-y-2.5">
+                            <div class="flex items-center justify-between">
+                                <h4 class="font-extrabold text-xs text-mountain-900">Danh Sách Các Em (<span id="admin-kids-count-label">0</span> em)</h4>
+                                <span class="text-[10px] text-mountain-500">Bấm "Sửa & Ảnh" để cập nhật</span>
                             </div>
-                        </div>
-
-                        <!-- Danh sách các em trong Quản trị -->
-                        <div id="admin-children-list" class="space-y-2">
-                            <!-- Render JS -->
+                            <div id="admin-children-list" class="space-y-2">
+                                <!-- Render JS -->
+                            </div>
                         </div>
                     </div>
 
-                    <!-- SUBTAB 4: DUYỆT SAO KÊ -->
+                    <!-- SUBTAB 4: QUẢN LÝ SAO KÊ -->
                     <div id="admin-panel-tx" class="admin-panel hidden space-y-2.5">
-                        <div class="flex items-center justify-between">
-                            <h4 class="font-extrabold text-xs text-mountain-900">Danh Sách Giao Dịch Quyên Góp</h4>
-                            <span class="text-[10px] text-mountain-500">Bấm duyệt đối soát BIDV</span>
+                        <div class="bg-white rounded-2xl p-3 border border-mountain-100">
+                            <h4 class="font-extrabold text-xs text-mountain-900">Đối Soát Giao Dịch Quyên Góp</h4>
+                            <p class="text-[10px] text-mountain-500">Xác nhận tiền đã vào tài khoản BIDV hoặc xóa giao dịch nhầm</p>
                         </div>
                         <div id="admin-tx-list" class="space-y-2">
                             <!-- Render JS -->
                         </div>
                     </div>
 
-                    <!-- SUBTAB 5: BẢO MẬT, ĐỒNG BỘ & CHIA SẺ QUẢN TRỊ -->
+                    <!-- SUBTAB 5: BẢO MẬT & ĐỒNG QUẢN TRỊ -->
                     <div id="admin-panel-share" class="admin-panel hidden space-y-3.5">
-                        <!-- Trạng thái đồng bộ & chẩn đoán -->
-                        <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-3.5 space-y-2">
-                            <div class="flex items-center justify-between">
-                                <h4 class="font-extrabold text-xs text-emerald-900">Đồng Bộ Điện Thoại ↔ Laptop</h4>
-                                <span id="admin-sync-badge" class="px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-bold">Đang hoạt động</span>
+                        <div class="bg-white rounded-2xl p-3.5 border border-mountain-100 space-y-2.5">
+                            <h4 class="font-extrabold text-xs text-mountain-900">1. Tài Khoản & Mật Khẩu Quản Trị Chính</h4>
+                            <div class="space-y-2">
+                                <div>
+                                    <label class="block text-[10px] font-bold text-mountain-600 mb-0.5">Email đăng nhập Quản trị chính</label>
+                                    <input type="email" id="admin-main-email-setting" placeholder="nguyentiendatop@gmail.com" class="w-full px-3 py-2 rounded-xl border border-mountain-200 text-xs font-bold">
+                                </div>
+                                <div class="grid grid-cols-2 gap-2">
+                                    <input type="password" id="admin-new-pass-input" placeholder="Mật khẩu mới (nếu đổi)" class="w-full px-3 py-2 rounded-xl border border-mountain-200 text-xs">
+                                    <input type="password" id="admin-confirm-pass-input" placeholder="Nhập lại mật khẩu mới" class="w-full px-3 py-2 rounded-xl border border-mountain-200 text-xs">
+                                </div>
+                                <button type="button" onclick="changeMainAdminPassword()" class="w-full py-2 rounded-xl bg-mountain-900 text-white font-extrabold text-xs">Lưu Email & Mật Khẩu Chính</button>
                             </div>
-                            <p class="text-[11px] text-emerald-800 leading-relaxed">
-                                Mọi thay đổi trên Laptop sẽ tự động đồng bộ sang Điện thoại qua cùng đường dẫn trang web (và có gói sao lưu dự phòng bên dưới).
-                            </p>
-                            <button type="button" onclick="runSecurityAndSyncTest()" class="w-full py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-extrabold text-[11px] transition">
-                                🧪 Test Kết Nối Đồng Bộ & Bảo Mật Ngay
-                            </button>
-                            <div id="security-sync-test-result" class="hidden bg-white rounded-xl p-2.5 border border-emerald-200 text-[10px] space-y-1"></div>
                         </div>
 
-                        <!-- Đổi Email & Mật Khẩu Quản Trị Chính (SHA-256) -->
                         <div class="bg-white rounded-2xl p-3.5 border border-mountain-100 space-y-2.5">
-                            <h4 class="font-extrabold text-xs text-mountain-900">🔐 Đổi Email & Mật Khẩu Quản Trị Chính</h4>
-                            <div>
-                                <label class="block text-[10px] font-bold text-mountain-600 mb-1">Email đăng nhập Quản trị chính</label>
-                                <input type="email" id="admin-main-email-setting" placeholder="nguyentiendatop@gmail.com" class="w-full px-3 py-2 rounded-xl border border-mountain-200 text-xs font-bold">
-                            </div>
-                            <input type="password" id="admin-new-pass-input" placeholder="Mật khẩu mới (để trống nếu chỉ đổi Email)" class="w-full px-3 py-2 rounded-xl border border-mountain-200 text-xs">
-                            <input type="password" id="admin-confirm-pass-input" placeholder="Nhập lại mật khẩu mới" class="w-full px-3 py-2 rounded-xl border border-mountain-200 text-xs">
-                            <button type="button" onclick="changeMainAdminPassword()" class="w-full py-2.5 rounded-xl bg-mountain-900 text-white font-extrabold text-xs">
-                                Lưu Email & Mật Khẩu Mới
-                            </button>
-                        </div>
-
-                        <!-- Cấp quyền Đồng Quản Trị bằng Email riêng -->
-                        <div class="bg-white rounded-2xl p-3.5 border border-mountain-100 space-y-2.5">
-                            <h4 class="font-extrabold text-xs text-mountain-900">👥 Thêm Tài Khoản Email Đồng Quản Trị</h4>
+                            <h4 class="font-extrabold text-xs text-mountain-900">2. Cấp Tài Khoản Email Riêng Cho Đồng Quản Trị</h4>
                             <div class="grid grid-cols-2 gap-2">
-                                <input type="text" id="coadmin-name-input" placeholder="Họ tên (VD: Thầy Hoàng)" class="w-full px-3 py-2 rounded-xl border border-mountain-200 text-xs font-bold">
-                                <input type="text" id="coadmin-role-input" placeholder="Vai trò (Điểm trường Lũng Pán)" class="w-full px-3 py-2 rounded-xl border border-mountain-200 text-xs">
+                                <input type="text" id="coadmin-name-input" placeholder="Họ tên cộng sự..." class="w-full px-3 py-2 rounded-xl border border-mountain-200 text-xs font-bold">
+                                <input type="text" id="coadmin-role-input" placeholder="Vai trò (VD: Điểm trường)" class="w-full px-3 py-2 rounded-xl border border-mountain-200 text-xs">
+                                <input type="email" id="coadmin-email-input" placeholder="Email riêng..." class="w-full px-3 py-2 rounded-xl border border-mountain-200 text-xs font-semibold">
+                                <input type="password" id="coadmin-pin-input" placeholder="Mật khẩu riêng (>=6 ký tự)" class="w-full px-3 py-2 rounded-xl border border-mountain-200 text-xs">
                             </div>
-                            <input type="email" id="coadmin-email-input" placeholder="Email riêng của người được cấp quyền..." class="w-full px-3 py-2 rounded-xl border border-mountain-200 text-xs font-bold">
-                            <div class="flex gap-2">
-                                <input type="password" id="coadmin-pin-input" placeholder="Mật khẩu riêng (tối thiểu 6 ký tự)" class="flex-1 px-3 py-2 rounded-xl border border-mountain-200 text-xs font-bold">
-                                <button type="button" onclick="addCoAdmin()" class="px-3.5 py-2 rounded-xl bg-terracotta-500 text-white font-extrabold text-xs">Thêm Tài Khoản</button>
-                            </div>
+                            <button type="button" onclick="addCoAdmin()" class="w-full py-2 rounded-xl bg-terracotta-500 text-white font-extrabold text-xs">+ Tạo Tài Khoản Đồng Quản Trị</button>
                             <div id="coadmin-list-container" class="space-y-1.5 pt-1">
                                 <!-- Render JS -->
                             </div>
                         </div>
 
-                        <!-- Sao lưu / Đồng bộ thủ công giữa các máy -->
-                        <div class="bg-white rounded-2xl p-3.5 border border-mountain-100 space-y-2">
-                            <h4 class="font-extrabold text-xs text-mountain-900">📦 Sao Lưu & Đồng Bộ Dữ Liệu Giữa Các Máy</h4>
-                            <div class="grid grid-cols-2 gap-2">
-                                <button type="button" onclick="exportSyncBundle()" class="py-2 px-2.5 rounded-xl bg-mountain-800 text-white text-[11px] font-bold">Chép Gói Dữ Liệu</button>
-                                <button type="button" onclick="toggleImportSyncBox()" class="py-2 px-2.5 rounded-xl bg-amber-100 text-amber-900 text-[11px] font-bold">Nhập Gói Nhận</button>
+                        <div class="bg-white rounded-2xl p-3.5 border border-mountain-100 space-y-2.5">
+                            <h4 class="font-extrabold text-xs text-mountain-900">3. Kiểm Tra Đồng Bộ & Sao Lưu Dữ Liệu</h4>
+                            <button type="button" onclick="runSecurityAndSyncTest()" class="w-full py-2 rounded-xl bg-emerald-600 text-white font-extrabold text-xs">🧪 Test Kết Nối Đồng Bộ & Bảo Mật Ngay</button>
+                            <div id="security-sync-test-result" class="hidden bg-cream border border-mountain-100 rounded-xl p-2.5 text-[11px] space-y-1"></div>
+                            <div class="grid grid-cols-2 gap-2 pt-1">
+                                <button type="button" onclick="exportSyncBundle()" class="py-2 rounded-xl bg-mountain-100 text-mountain-900 font-bold text-[11px]">Chép Gói Dữ Liệu</button>
+                                <button type="button" onclick="toggleImportSyncBox()" class="py-2 rounded-xl bg-mountain-100 text-mountain-900 font-bold text-[11px]">Nhập Gói Dữ Liệu</button>
                             </div>
                             <div id="import-sync-box" class="hidden space-y-2 pt-1">
-                                <textarea id="import-sync-textarea" rows="3" placeholder="Dán mã gói dữ liệu từ máy khác vào đây..." class="w-full p-2 rounded-xl border border-mountain-200 text-[10px] font-mono"></textarea>
-                                <button type="button" onclick="importSyncBundle()" class="w-full py-2 rounded-xl bg-emerald-600 text-white font-bold text-xs">Áp Dụng Dữ Liệu</button>
+                                <textarea id="import-sync-textarea" rows="2" placeholder="Dán mã gói dữ liệu đồng bộ vào đây..." class="w-full px-3 py-2 rounded-xl border border-mountain-200 text-[11px]"></textarea>
+                                <button type="button" onclick="importSyncBundle()" class="w-full py-2 rounded-xl bg-mountain-900 text-white font-bold text-xs">Xác Nhận Nhập Dữ Liệu</button>
                             </div>
                         </div>
                     </div>
@@ -878,29 +862,32 @@
             </div>
         </div>
 
-        <!-- ================= MODAL SỬA THÔNG TIN & ẢNH TỪNG EM (TRONG QUẢN TRỊ) ================= -->
+        <!-- ================= MODAL CHỈNH SỬA THÔNG TIN & ẢNH TỪNG EM (ADMIN) ================= -->
         <div id="admin-edit-child-modal" class="hidden fixed inset-0 z-[85] bg-black/80 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
-            <div class="bg-white w-full max-w-[430px] max-h-[92vh] rounded-t-3xl sm:rounded-3xl flex flex-col overflow-hidden shadow-2xl">
+            <div class="bg-white w-full max-w-[430px] max-h-[90vh] rounded-t-3xl sm:rounded-3xl flex flex-col overflow-hidden shadow-2xl text-xs">
                 <div class="px-4 py-3 bg-mountain-900 text-white flex items-center justify-between">
                     <div>
-                        <h3 class="font-extrabold text-sm">Chỉnh Sửa Thông Tin & Ảnh Em Nhỏ</h3>
-                        <p id="edit-child-modal-subtitle" class="text-[10px] text-sun-300">Cập nhật hồ sơ chi tiết</p>
+                        <h3 class="font-extrabold text-sm">Chỉnh Sửa Hồ Sơ & Hình Ảnh Em Nhỏ</h3>
+                        <p id="edit-child-subtitle" class="text-[10px] text-sun-300">Thông Nông, Cao Bằng</p>
                     </div>
                     <button type="button" onclick="closeAdminEditChildModal()" class="w-8 h-8 rounded-full bg-white/15 text-white font-bold">✕</button>
                 </div>
 
-                <div class="p-4 overflow-y-auto space-y-3 text-xs">
+                <div class="p-4 overflow-y-auto space-y-3">
                     <input type="hidden" id="edit-child-id-input">
 
-                    <div class="flex items-center gap-3 bg-cream p-3 rounded-2xl border border-terracotta-100">
-                        <img id="edit-child-avatar-preview" src="" alt="Avatar" class="w-14 h-14 rounded-full object-cover border-2 border-terracotta-500 bg-white">
-                        <div class="space-y-1">
-                            <p class="font-bold text-mountain-900">Ảnh đại diện (Avatar)</p>
-                            <label class="inline-block px-3 py-1.5 rounded-xl bg-terracotta-500 text-white font-bold text-[11px] cursor-pointer">
-                                📷 Đổi Avatar Mới
-                                <input type="file" accept="image/*" onchange="handleEditChildAvatarUpload(event)" class="hidden">
-                            </label>
+                    <div class="flex items-center justify-between bg-cream p-2.5 rounded-2xl border border-terracotta-100">
+                        <div class="flex items-center gap-2.5">
+                            <img id="edit-child-avatar-preview" src="" alt="Avatar" class="w-14 h-14 rounded-full object-cover border-2 border-terracotta-400 bg-white">
+                            <div>
+                                <p class="font-extrabold text-mountain-900">Ảnh đại diện (Avatar)</p>
+                                <p class="text-[10px] text-mountain-500">Hiển thị trên danh sách các em</p>
+                            </div>
                         </div>
+                        <label class="px-3 py-1.5 rounded-xl bg-terracotta-500 text-white text-[10px] font-bold cursor-pointer">
+                            Đổi Avatar
+                            <input type="file" accept="image/*" onchange="handleEditChildAvatarUpload(event)" class="hidden">
+                        </label>
                     </div>
 
                     <div class="grid grid-cols-2 gap-2">
@@ -910,22 +897,15 @@
                         </div>
                         <div>
                             <label class="block text-[10px] font-bold text-mountain-600 mb-1">Tuổi</label>
-                            <input type="number" id="edit-child-age-input" class="w-full px-3 py-2 rounded-xl border border-mountain-200">
+                            <input type="number" id="edit-child-age-input" class="w-full px-3 py-2 rounded-xl border border-mountain-200 font-bold">
                         </div>
                         <div>
                             <label class="block text-[10px] font-bold text-mountain-600 mb-1">Dân tộc</label>
                             <input type="text" id="edit-child-ethnic-input" class="w-full px-3 py-2 rounded-xl border border-mountain-200">
                         </div>
                         <div>
-                            <label class="block text-[10px] font-bold text-mountain-600 mb-1">Xã (Thông Nông)</label>
-                            <select id="edit-child-commune-input" class="w-full px-3 py-2 rounded-xl border border-mountain-200 font-semibold">
-                                <option value="Lũng Pán">Lũng Pán</option>
-                                <option value="Cần Yên">Cần Yên</option>
-                                <option value="Đa Thông">Đa Thông</option>
-                                <option value="Lương Thông">Lương Thông</option>
-                                <option value="Thanh Long">Thanh Long</option>
-                                <option value="Ngọc Động">Ngọc Động</option>
-                            </select>
+                            <label class="block text-[10px] font-bold text-mountain-600 mb-1">Bản / Xã (Thông Nông)</label>
+                            <input type="text" id="edit-child-commune-input" list="thong-nong-villages-datalist" placeholder="Chọn hoặc nhập tên bản/xã..." class="w-full px-3 py-2 rounded-xl border border-mountain-200 font-semibold">
                         </div>
                         <div>
                             <label class="block text-[10px] font-bold text-mountain-600 mb-1">Nhu cầu hỗ trợ</label>
@@ -1058,6 +1038,31 @@
 
     <!-- Input file ẩn để thêm ảnh trực tiếp từ cửa sổ chi tiết từng em -->
     <input type="file" id="hidden-child-photo-input" accept="image/*" multiple onchange="handleQuickChildPhotoUpload(event)" class="hidden">
+
+    <!-- Danh sách gợi ý đầy đủ các bản / xã tại Thông Nông, Cao Bằng -->
+    <datalist id="thong-nong-villages-datalist">
+        <option value="Bản Lũng Pán - Xã Lũng Pán">
+        <option value="Bản Khau Cà - Xã Lũng Pán">
+        <option value="Bản Phia Đén - Xã Lũng Pán">
+        <option value="Xã Lũng Pán">
+        <option value="Bản Cần Yên - Xã Cần Yên">
+        <option value="Bản Khuổi Pất - Xã Cần Yên">
+        <option value="Xã Cần Yên">
+        <option value="Bản Đa Thông - Xã Đa Thông">
+        <option value="Bản Pác Rà - Xã Đa Thông">
+        <option value="Xã Đa Thông">
+        <option value="Bản Lương Thông - Xã Lương Thông">
+        <option value="Bản Lũng Rì - Xã Lương Thông">
+        <option value="Xã Lương Thông">
+        <option value="Bản Thanh Long - Xã Thanh Long">
+        <option value="Xã Thanh Long">
+        <option value="Bản Ngọc Động - Xã Ngọc Động">
+        <option value="Xã Ngọc Động">
+        <option value="Xã Yên Sơn">
+        <option value="Xã Bình Lãng">
+        <option value="Xã Vị Quang">
+        <option value="Thị trấn Thông Nông">
+    </datalist>
 
     <script type="module">
         const STORAGE_KEY = 'nang_am_thong_nong_state_v9';
@@ -1465,59 +1470,93 @@
                 bannerImg.classList.add('hidden');
                 if (bannerSvg) bannerSvg.classList.remove('hidden');
             }
-            document.getElementById('home-banner-badge').innerHTML = '<span class="w-2 h-2 rounded-full bg-sun-400 animate-ping"></span> ' + (appState.banner.badge || 'Điểm cầu Thông Nông • Cao Bằng');
-            document.getElementById('home-banner-title').textContent = appState.banner.title || 'Có cơm ăn, áo ấm đến trường cho em nhỏ Thông Nông';
-            document.getElementById('home-banner-subtitle').textContent = appState.banner.subtitle || '';
 
-            // Thông tin liên hệ
-            const phone = appState.contactPhone || '0969822371';
-            const email = appState.contactEmail || 'nguyentiendatop@gmail.com';
-            const formattedPhone = phone.replace(/(\d{4})(\d{3})(\d{3})/, '$1.$2.$3');
-
-            const phoneLink = document.getElementById('home-contact-phone-link');
-            const phoneText = document.getElementById('home-contact-phone-text');
-            if (phoneLink) phoneLink.href = 'tel:' + phone;
-            if (phoneText) phoneText.textContent = formattedPhone;
-
-            const emailLink = document.getElementById('home-contact-email-link');
-            const emailText = document.getElementById('home-contact-email-text');
-            if (emailLink) emailLink.href = 'mailto:' + email;
-            if (emailText) emailText.textContent = email;
-
-            const donateSummary = document.getElementById('donate-contact-summary');
-            const donateCallBtn = document.getElementById('donate-contact-call-btn');
-            if (donateSummary) donateSummary.textContent = 'Zalo: ' + phone + ' • ' + email;
-            if (donateCallBtn) {
-                donateCallBtn.href = 'tel:' + phone;
-                donateCallBtn.textContent = 'Gọi ' + formattedPhone;
+            if (appState.banner) {
+                document.getElementById('home-banner-badge').innerHTML = '<span class="w-2 h-2 rounded-full bg-sun-400 animate-ping"></span> ' + (appState.banner.badge || '');
+                document.getElementById('home-banner-title').textContent = appState.banner.title || '';
+                document.getElementById('home-banner-subtitle').textContent = appState.banner.subtitle || '';
             }
 
-            // Thư viện ảnh điểm trường
-            const galleryEl = document.getElementById('home-field-gallery');
-            if (galleryEl) {
-                galleryEl.innerHTML = (appState.fieldGallery || []).map(function(item) {
-                    return '<img src="' + item.url + '" onclick="openImageLightbox(this.src)" alt="Hoạt động Thông Nông" class="w-36 h-24 rounded-2xl object-cover shrink-0 border border-terracotta-100 cursor-pointer">';
+            // Liên hệ
+            const phone = appState.contactPhone || '0969822371';
+            const email = appState.contactEmail || 'nguyentiendatop@gmail.com';
+            const phoneLink = document.getElementById('home-contact-phone-link');
+            const phoneText = document.getElementById('home-contact-phone-text');
+            const emailLink = document.getElementById('home-contact-email-link');
+            const emailText = document.getElementById('home-contact-email-text');
+            const donateSummary = document.getElementById('donate-contact-summary');
+            const donateCallBtn = document.getElementById('donate-contact-call-btn');
+
+            if (phoneLink) phoneLink.href = 'tel:' + phone.replace(/\s+/g, '');
+            if (phoneText) phoneText.textContent = phone;
+            if (emailLink) emailLink.href = 'mailto:' + email;
+            if (emailText) emailText.textContent = email;
+            if (donateSummary) donateSummary.textContent = 'Zalo: ' + phone + ' • ' + email;
+            if (donateCallBtn) {
+                donateCallBtn.href = 'tel:' + phone.replace(/\s+/g, '');
+                donateCallBtn.textContent = 'Gọi ' + phone;
+            }
+
+            // Thư viện ảnh thực tế trang chủ
+            const fieldGalleryEl = document.getElementById('home-field-gallery');
+            if (fieldGalleryEl) {
+                fieldGalleryEl.innerHTML = (appState.fieldGallery || []).map(function(item) {
+                    return '<img src="' + item.url + '" onclick="openImageLightbox(this.src)" alt="Thông Nông" class="w-36 h-24 object-cover rounded-2xl border border-terracotta-100 shrink-0 cursor-pointer">';
                 }).join('');
             }
         }
 
-        // --- Render Danh sách Các Em Nhỏ ---
-        window.filterCommune = function(commune) {
-            currentCommuneFilter = commune;
-            document.querySelectorAll('.commune-chip').forEach(function(chip) {
-                const isSelected = chip.getAttribute('data-commune') === commune;
-                if (isSelected) {
-                    chip.classList.add('active', 'bg-mountain-800', 'text-white', 'font-bold');
-                    chip.classList.remove('bg-white', 'text-mountain-700', 'font-semibold', 'border', 'border-terracotta-100');
-                } else {
-                    chip.classList.remove('active', 'bg-mountain-800', 'text-white', 'font-bold');
-                    chip.classList.add('bg-white', 'text-mountain-700', 'font-semibold', 'border', 'border-terracotta-100');
+        // --- Render Danh sách Các Em Nhỏ & Menu Sổ Xuống Tất Cả Các Bản ---
+        const DEFAULT_THONG_NONG_VILLAGES = [
+            'Lũng Pán',
+            'Cần Yên',
+            'Đa Thông',
+            'Lương Thông',
+            'Thanh Long',
+            'Ngọc Động',
+            'Yên Sơn',
+            'Bình Lãng',
+            'Vị Quang',
+            'Thị trấn Thông Nông'
+        ];
+
+        function populateCommuneDropdown() {
+            const filterSelect = document.getElementById('commune-filter-select');
+            if (!filterSelect) return;
+
+            const villageSet = new Set(DEFAULT_THONG_NONG_VILLAGES);
+            (appState.children || []).forEach(function(c) {
+                if (c.commune && c.commune.trim()) {
+                    villageSet.add(c.commune.trim());
                 }
             });
+
+            const allVillages = Array.from(villageSet);
+            let optionsHtml = '<option value="all">Tất cả các bản / xã (' + (appState.children || []).length + ' em)</option>';
+            allVillages.forEach(function(v) {
+                const count = (appState.children || []).filter(function(c) { return c.commune === v; }).length;
+                const countLabel = count > 0 ? ' (' + count + ' em)' : '';
+                optionsHtml += '<option value="' + v + '">Bản / Xã ' + v + countLabel + '</option>';
+            });
+
+            filterSelect.innerHTML = optionsHtml;
+            if (currentCommuneFilter !== 'all' && !villageSet.has(currentCommuneFilter)) {
+                currentCommuneFilter = 'all';
+            }
+            filterSelect.value = currentCommuneFilter;
+        }
+
+        window.filterCommune = function(commune) {
+            currentCommuneFilter = commune || 'all';
+            const filterSelect = document.getElementById('commune-filter-select');
+            if (filterSelect && filterSelect.value !== currentCommuneFilter) {
+                filterSelect.value = currentCommuneFilter;
+            }
             renderChildrenList();
         };
 
         function renderChildrenList() {
+            populateCommuneDropdown();
             const container = document.getElementById('children-list-container');
             const badge = document.getElementById('children-total-badge');
             const select = document.getElementById('beneficiary-select');
@@ -1527,42 +1566,49 @@
                 return currentCommuneFilter === 'all' || c.commune === currentCommuneFilter;
             });
 
-            if (badge) badge.textContent = (appState.children || []).length + ' hồ sơ';
+            if (badge) badge.textContent = list.length + '/' + (appState.children || []).length + ' hồ sơ';
 
-            container.innerHTML = list.map(function(child) {
-                const pct = Math.min(100, Math.round(((child.raised || 0) / (child.goal || 1500000)) * 100));
-                const photoCount = (child.gallery || []).length;
-                return '<div class="bg-white rounded-3xl p-3.5 border border-terracotta-100 shadow-sm space-y-2.5">' +
-                    '<div class="flex items-start gap-3">' +
-                        '<img src="' + child.avatar + '" onclick="openChildDetailModal(\'' + child.id + '\')" alt="' + child.name + '" class="w-14 h-14 rounded-2xl object-cover border-2 border-terracotta-200 shrink-0 cursor-pointer">' +
-                        '<div class="flex-1 min-w-0">' +
-                            '<div class="flex items-center justify-between gap-1">' +
-                                '<h3 class="font-extrabold text-sm text-mountain-900 truncate">' + child.name + ' (' + child.age + ' tuổi)</h3>' +
-                                '<span class="shrink-0 px-2 py-0.5 rounded-full bg-terracotta-50 text-terracotta-700 text-[10px] font-bold">Xã ' + child.commune + '</span>' +
-                            '</div>' +
-                            '<p class="text-[11px] font-semibold text-mountain-500">' + child.ethnic + ' • ' + child.need + '</p>' +
-                            '<p class="text-xs text-mountain-700 line-clamp-2 mt-1 leading-relaxed">' + child.story + '</p>' +
-                        '</div>' +
-                    '</div>' +
-                    '<div class="space-y-1">' +
-                        '<div class="flex justify-between text-[11px] font-bold">' +
-                            '<span class="text-terracotta-600">' + formatVND(child.raised) + '</span>' +
-                            '<span class="text-mountain-500">Mục tiêu ' + formatVND(child.goal) + ' (' + pct + '%)</span>' +
-                        '</div>' +
-                        '<div class="w-full h-2 bg-terracotta-50 rounded-full overflow-hidden">' +
-                            '<div class="h-full bg-terracotta-500 rounded-full" style="width:' + pct + '%"></div>' +
-                        '</div>' +
-                    '</div>' +
-                    '<div class="flex gap-2 pt-0.5">' +
-                        '<button type="button" onclick="openChildDetailModal(\'' + child.id + '\')" class="px-3 py-2 rounded-xl bg-mountain-50 hover:bg-mountain-100 text-mountain-800 font-bold text-xs transition">' +
-                            '📷 Thông tin (' + photoCount + ')' +
-                        '</button>' +
-                        '<button type="button" onclick="donateToSpecificChild(\'' + child.id + '\')" class="flex-1 py-2 rounded-xl bg-gradient-to-r from-terracotta-500 to-sun-500 text-white font-extrabold text-xs shadow-xs active:scale-95 transition">' +
-                            'Ủng Hộ Riêng Em' +
-                        '</button>' +
-                    '</div>' +
+            if (list.length === 0) {
+                container.innerHTML = '<div class="bg-white rounded-3xl p-6 border border-terracotta-100 text-center space-y-2">' +
+                    '<p class="text-xs font-bold text-mountain-700">Chưa có hồ sơ em nhỏ nào tại "' + currentCommuneFilter + '"</p>' +
+                    '<button type="button" onclick="filterCommune(\'all\')" class="px-3 py-1.5 rounded-xl bg-terracotta-500 text-white text-xs font-bold">Xem tất cả các bản</button>' +
                 '</div>';
-            }).join('');
+            } else {
+                container.innerHTML = list.map(function(child) {
+                    const pct = Math.min(100, Math.round(((child.raised || 0) / (child.goal || 1500000)) * 100));
+                    const photoCount = (child.gallery || []).length;
+                    return '<div class="bg-white rounded-3xl p-3.5 border border-terracotta-100 shadow-sm space-y-2.5">' +
+                        '<div class="flex items-start gap-3">' +
+                            '<img src="' + child.avatar + '" onclick="openChildDetailModal(\'' + child.id + '\')" alt="' + child.name + '" class="w-14 h-14 rounded-2xl object-cover border-2 border-terracotta-200 shrink-0 cursor-pointer">' +
+                            '<div class="flex-1 min-w-0">' +
+                                '<div class="flex items-center justify-between gap-1">' +
+                                    '<h3 class="font-extrabold text-sm text-mountain-900 truncate">' + child.name + ' (' + child.age + ' tuổi)</h3>' +
+                                    '<span class="shrink-0 px-2 py-0.5 rounded-full bg-terracotta-50 text-terracotta-700 text-[10px] font-bold">' + child.commune + '</span>' +
+                                '</div>' +
+                                '<p class="text-[11px] font-semibold text-mountain-500">' + child.ethnic + ' • ' + child.need + '</p>' +
+                                '<p class="text-xs text-mountain-700 line-clamp-2 mt-1 leading-relaxed">' + child.story + '</p>' +
+                            '</div>' +
+                        '</div>' +
+                        '<div class="space-y-1">' +
+                            '<div class="flex justify-between text-[11px] font-bold">' +
+                                '<span class="text-terracotta-600">' + formatVND(child.raised) + '</span>' +
+                                '<span class="text-mountain-500">Mục tiêu ' + formatVND(child.goal) + ' (' + pct + '%)</span>' +
+                            '</div>' +
+                            '<div class="w-full h-2 bg-terracotta-50 rounded-full overflow-hidden">' +
+                                '<div class="h-full bg-terracotta-500 rounded-full" style="width:' + pct + '%"></div>' +
+                            '</div>' +
+                        '</div>' +
+                        '<div class="flex gap-2 pt-0.5">' +
+                            '<button type="button" onclick="openChildDetailModal(\'' + child.id + '\')" class="px-3 py-2 rounded-xl bg-mountain-50 hover:bg-mountain-100 text-mountain-800 font-bold text-xs transition">' +
+                                '📷 Thông tin (' + photoCount + ')' +
+                            '</button>' +
+                            '<button type="button" onclick="donateToSpecificChild(\'' + child.id + '\')" class="flex-1 py-2 rounded-xl bg-gradient-to-r from-terracotta-500 to-sun-500 text-white font-extrabold text-xs shadow-xs active:scale-95 transition">' +
+                                'Ủng Hộ Riêng Em' +
+                            '</button>' +
+                        '</div>' +
+                    '</div>';
+                }).join('');
+            }
 
             if (select) {
                 const currentVal = select.value;
@@ -1947,47 +1993,77 @@
         window.switchAdminTab = function(subtab) {
             document.querySelectorAll('.admin-panel').forEach(function(p) { p.classList.add('hidden'); });
             const target = document.getElementById('admin-panel-' + subtab);
-            if (target) target.classList.remove('hidden');
+            if (target) {
+                target.classList.remove('hidden');
+                target.style.display = 'block';
+            }
 
             document.querySelectorAll('.admin-subtab').forEach(function(btn) {
                 const active = btn.getAttribute('data-admintab') === subtab;
                 if (active) {
                     btn.classList.add('active', 'bg-mountain-900', 'text-white', 'font-extrabold');
-                    btn.classList.remove('bg-mountain-50', 'text-mountain-700', 'font-bold');
+                    btn.classList.remove('bg-mountain-50', 'text-mountain-700', 'font-bold', 'bg-terracotta-50', 'text-terracotta-700');
                 } else {
                     btn.classList.remove('active', 'bg-mountain-900', 'text-white', 'font-extrabold');
                     btn.classList.add('bg-mountain-50', 'text-mountain-700', 'font-bold');
                 }
             });
+
+            if (subtab === 'kids') {
+                const body = document.getElementById('admin-add-child-form-body');
+                const btn = document.getElementById('toggle-add-child-btn');
+                if (body) body.classList.remove('hidden');
+                if (btn) btn.textContent = 'Thu gọn';
+                renderAdminChildrenList();
+            }
+        };
+
+        window.jumpToAddNewChildForm = function() {
+            switchAdminTab('kids');
+            const scrollBody = document.getElementById('admin-scroll-body');
+            if (scrollBody) scrollBody.scrollTop = 0;
+            const nameInput = document.getElementById('new-child-name');
+            if (nameInput) {
+                setTimeout(function() { nameInput.focus(); }, 120);
+            }
+        };
+
+        window.toggleAddChildFormBody = function() {
+            const body = document.getElementById('admin-add-child-form-body');
+            const btn = document.getElementById('toggle-add-child-btn');
+            if (!body || !btn) return;
+            const isHidden = body.classList.toggle('hidden');
+            btn.textContent = isHidden ? 'Mở biểu mẫu' : 'Thu gọn';
         };
 
         function syncAdminFields() {
             const totalIn = appState.raisedAmount || 0;
-            const totalOut = (appState.expenses || []).reduce(function(s, e) { return s + (e.amount || 0); }, 0);
+            const totalOut = (appState.expenses || []).reduce(function(sum, e) { return sum + (e.amount || 0); }, 0);
             document.getElementById('admin-stat-in').textContent = formatVND(totalIn);
             document.getElementById('admin-stat-out').textContent = formatVND(totalOut);
             document.getElementById('admin-stat-balance').textContent = formatVND(Math.max(0, totalIn - totalOut));
 
             // Banner fields
-            document.getElementById('admin-banner-badge-input').value = appState.banner.badge || '';
-            document.getElementById('admin-banner-title-input').value = appState.banner.title || '';
-            document.getElementById('admin-banner-subtitle-input').value = appState.banner.subtitle || '';
-            const previewImg = document.getElementById('admin-banner-preview-img');
-            const previewEmpty = document.getElementById('admin-banner-preview-empty');
-            if (appState.banner.imageUrl) {
-                previewImg.src = appState.banner.imageUrl;
-                previewImg.classList.remove('hidden');
-                previewEmpty.classList.add('hidden');
+            const b = appState.banner || {};
+            document.getElementById('admin-banner-badge-input').value = b.badge || '';
+            document.getElementById('admin-banner-title-input').value = b.title || '';
+            document.getElementById('admin-banner-subtitle-input').value = b.subtitle || '';
+            const prevImg = document.getElementById('admin-banner-preview-img');
+            const prevEmpty = document.getElementById('admin-banner-preview-empty');
+            if (b.imageUrl) {
+                prevImg.src = b.imageUrl;
+                prevImg.classList.remove('hidden');
+                prevEmpty.classList.add('hidden');
             } else {
-                previewImg.classList.add('hidden');
-                previewEmpty.classList.remove('hidden');
+                prevImg.classList.add('hidden');
+                prevEmpty.classList.remove('hidden');
             }
 
             // Field gallery
             const fgList = document.getElementById('admin-field-gallery-list');
             if (fgList) {
                 fgList.innerHTML = (appState.fieldGallery || []).map(function(item) {
-                    return '<div class="relative rounded-xl overflow-hidden h-20 border border-mountain-200">' +
+                    return '<div class="relative h-20 rounded-xl overflow-hidden border border-mountain-200">' +
                         '<img src="' + item.url + '" class="w-full h-full object-cover">' +
                         '<button type="button" onclick="removeFieldGalleryItem(\'' + item.id + '\')" class="absolute top-1 right-1 w-5 h-5 rounded-full bg-red-600 text-white text-[10px] font-bold">✕</button>' +
                     '</div>';
@@ -1999,30 +2075,41 @@
             document.getElementById('admin-kids-supported-input').value = appState.kidsSupportedCount || 142;
             document.getElementById('admin-contact-phone-input').value = appState.contactPhone || '0969822371';
             document.getElementById('admin-contact-email-input').value = appState.contactEmail || 'nguyentiendatop@gmail.com';
+
+            // Security fields
             const mainEmailSetting = document.getElementById('admin-main-email-setting');
-            if (mainEmailSetting) mainEmailSetting.value = (appState.security && appState.security.mainEmail) || 'nguyentiendatop@gmail.com';
+            if (mainEmailSetting) {
+                mainEmailSetting.value = (appState.security && appState.security.mainEmail) || 'nguyentiendatop@gmail.com';
+            }
 
             renderAdminChildrenList();
             renderAdminTxList();
             renderCoAdminsList();
         }
 
-        // --- Quản lý Banner ---
+        // --- Quản lý Banner & Thư viện trang chủ ---
         window.handleBannerImageUpload = function(event) {
             const file = event.target.files && event.target.files[0];
             if (!file) return;
             compressImageFile(file, 720, 0.78, async function(dataUrl) {
                 appState.banner.imageUrl = dataUrl;
                 await saveState();
-                syncAdminFields();
                 renderHome();
+                syncAdminFields();
                 showToast('Đã cập nhật ảnh Banner mới lên Trang chủ!');
             });
             event.target.value = '';
         };
 
+        window.resetAdminBannerImage = async function() {
+            appState.banner.imageUrl = '';
+            await saveState();
+            renderHome();
+            syncAdminFields();
+            showToast('Đã khôi phục hình minh họa núi đá mặc định');
+        };
+
         window.saveAdminBannerSettings = async function() {
-            if (!isAdminLoggedIn) return;
             appState.banner.badge = document.getElementById('admin-banner-badge-input').value.trim();
             appState.banner.title = document.getElementById('admin-banner-title-input').value.trim();
             appState.banner.subtitle = document.getElementById('admin-banner-subtitle-input').value.trim();
@@ -2033,53 +2120,42 @@
             showToast('Đã lưu & cập nhật Banner Trang chủ!');
         };
 
-        window.resetDefaultBanner = async function() {
-            if (!isAdminLoggedIn) return;
-            appState.banner.imageUrl = '';
-            appState.banner.badge = 'Điểm cầu Thông Nông • Hà Quảng, Cao Bằng';
-            appState.banner.title = 'Có cơm ăn, áo ấm đến trường cho em nhỏ Thông Nông';
-            appState.banner.subtitle = 'Chung tay mang những bữa cơm có thịt, áo phao chắn gió và sách vở vượt dốc đá tai mèo đến với học sinh Mông, Dao, Nùng tại Lũng Pán, Cần Yên, Đa Thông.';
-            await saveState();
-            syncAdminFields();
-            renderHome();
-            showToast('Đã khôi phục Banner mặc định');
-        };
-
         window.handleFieldGalleryUpload = function(event) {
             const file = event.target.files && event.target.files[0];
             if (!file) return;
             compressImageFile(file, 640, 0.78, async function(dataUrl) {
                 appState.fieldGallery.unshift({ id: 'FG-' + Date.now(), url: dataUrl });
                 await saveState();
-                syncAdminFields();
                 renderHome();
-                showToast('Đã thêm ảnh hoạt động thực tế!');
+                syncAdminFields();
+                showToast('Đã thêm ảnh thực tế lên Trang chủ!');
             });
             event.target.value = '';
         };
 
         window.removeFieldGalleryItem = async function(id) {
-            appState.fieldGallery = (appState.fieldGallery || []).filter(function(item) { return item.id !== id; });
+            appState.fieldGallery = (appState.fieldGallery || []).filter(function(i) { return i.id !== id; });
             await saveState();
-            syncAdminFields();
             renderHome();
+            syncAdminFields();
         };
 
         // --- Quản lý Quỹ, Liên Hệ & Khoản Chi ---
         window.saveAdminCampaignSettings = async function() {
-            if (!isAdminLoggedIn) return;
-            appState.targetAmount = parseInt(document.getElementById('admin-target-input').value, 10) || 80000000;
-            appState.kidsSupportedCount = parseInt(document.getElementById('admin-kids-supported-input').value, 10) || 142;
-            appState.contactPhone = document.getElementById('admin-contact-phone-input').value.trim() || '0969822371';
-            appState.contactEmail = document.getElementById('admin-contact-email-input').value.trim() || 'nguyentiendatop@gmail.com';
+            const target = parseInt(document.getElementById('admin-target-input').value, 10);
+            const kids = parseInt(document.getElementById('admin-kids-supported-input').value, 10);
+            const phone = document.getElementById('admin-contact-phone-input').value.trim();
+            const email = document.getElementById('admin-contact-email-input').value.trim();
+            if (target > 0) appState.targetAmount = target;
+            if (kids >= 0) appState.kidsSupportedCount = kids;
+            if (phone) appState.contactPhone = phone;
+            if (email) appState.contactEmail = email;
             await saveState();
             renderHome();
-            syncAdminFields();
-            showToast('Đã cập nhật thông số quỹ & liên hệ!');
+            showToast('Đã lưu thông số quỹ & thông tin liên hệ!');
         };
 
         window.addAdminExpense = async function() {
-            if (!isAdminLoggedIn) return;
             const title = document.getElementById('admin-expense-title').value.trim();
             const amount = parseInt(document.getElementById('admin-expense-amount').value, 10) || 0;
             const date = document.getElementById('admin-expense-date').value.trim() || '02/12/2026';
@@ -2093,43 +2169,16 @@
             await saveState();
             renderLedger();
             syncAdminFields();
-            showToast('Đã công khai khoản chi lên bảng Sao Kê!');
+            showToast('Đã công khai khoản chi lên Sao kê minh bạch!');
         };
 
-        // --- Quản lý Danh Sách & Thông Tin Từng Em ---
-        function renderAdminChildrenList() {
-            const container = document.getElementById('admin-children-list');
-            const countBadge = document.getElementById('admin-kids-count-badge');
-            if (!container) return;
-            const list = appState.children || [];
-            if (countBadge) countBadge.textContent = list.length;
-
-            container.innerHTML = list.map(function(c) {
-                const photoCount = (c.gallery || []).length;
-                return '<div class="bg-white rounded-2xl p-3 border border-mountain-100 flex items-center justify-between gap-2.5">' +
-                    '<div class="flex items-center gap-2.5 min-w-0">' +
-                        '<img src="' + c.avatar + '" alt="' + c.name + '" class="w-11 h-11 rounded-xl object-cover border border-terracotta-200 shrink-0">' +
-                        '<div class="min-w-0">' +
-                            '<p class="font-extrabold text-xs text-mountain-900 truncate">' + c.name + ' (' + c.age + 't) • ' + c.commune + '</p>' +
-                            '<p class="text-[10px] text-mountain-500 truncate">' + c.ethnic + ' • ' + photoCount + ' ảnh thông tin</p>' +
-                            '<p class="text-[10px] text-terracotta-600 font-bold">' + formatVND(c.raised) + ' / ' + formatVND(c.goal) + '</p>' +
-                        '</div>' +
-                    '</div>' +
-                    '<div class="flex items-center gap-1 shrink-0">' +
-                        '<button type="button" onclick="openAdminEditChildModal(\'' + c.id + '\')" class="px-2.5 py-1.5 rounded-xl bg-mountain-800 text-white text-[10px] font-bold">✏️ Sửa & Ảnh</button>' +
-                        '<button type="button" onclick="deleteAdminChild(\'' + c.id + '\')" class="px-2 py-1.5 rounded-xl bg-red-50 text-red-600 text-[10px] font-bold">Xóa</button>' +
-                    '</div>' +
-                '</div>';
-            }).join('');
-        }
-
+        // --- Quản lý Thêm, Sửa, Xóa Hồ Sơ Từng Em ---
         window.handleNewChildAvatarUpload = function(event) {
             const file = event.target.files && event.target.files[0];
             if (!file) return;
             compressImageFile(file, 320, 0.8, function(dataUrl) {
                 pendingNewChildAvatar = dataUrl;
                 document.getElementById('new-child-avatar-preview').src = dataUrl;
-                showToast('Đã chọn ảnh Avatar cho hồ sơ mới');
             });
             event.target.value = '';
         };
@@ -2140,36 +2189,42 @@
             Array.from(files).forEach(function(file) {
                 compressImageFile(file, 640, 0.78, function(dataUrl) {
                     pendingNewChildGallery.push(dataUrl);
-                    const countEl = document.getElementById('new-child-gallery-count');
-                    if (countEl) countEl.textContent = 'Ảnh thông tin kèm theo: ' + pendingNewChildGallery.length + ' ảnh';
+                    renderNewChildGalleryPreview();
                 });
             });
             event.target.value = '';
         };
 
-        window.toggleAddChildFormBody = function() {
-            const body = document.getElementById('admin-add-child-form-body');
-            const btn = document.getElementById('toggle-add-child-btn');
-            if (!body || !btn) return;
-            const isHidden = body.classList.toggle('hidden');
-            btn.textContent = isHidden ? 'Mở biểu mẫu' : 'Thu gọn';
+        function renderNewChildGalleryPreview() {
+            const box = document.getElementById('new-child-gallery-preview');
+            const countEl = document.getElementById('new-child-gallery-count');
+            if (countEl) countEl.textContent = pendingNewChildGallery.length;
+            if (!box) return;
+            box.innerHTML = pendingNewChildGallery.map(function(src, idx) {
+                return '<div class="relative w-14 h-14 rounded-xl overflow-hidden border border-terracotta-200 shrink-0">' +
+                    '<img src="' + src + '" class="w-full h-full object-cover">' +
+                    '<button type="button" onclick="removeNewChildPendingPhoto(' + idx + ')" class="absolute top-0.5 right-0.5 w-4 h-4 rounded-full bg-red-600 text-white text-[9px] font-bold">✕</button>' +
+                '</div>';
+            }).join('');
+        }
+
+        window.removeNewChildPendingPhoto = function(idx) {
+            pendingNewChildGallery.splice(idx, 1);
+            renderNewChildGalleryPreview();
         };
 
         window.addAdminChild = async function() {
-            if (!isAdminLoggedIn) return;
             const name = document.getElementById('new-child-name').value.trim();
-            const age = parseInt(document.getElementById('new-child-age').value, 10) || 8;
-            const ethnic = document.getElementById('new-child-ethnic').value.trim() || 'Dân tộc Mông';
-            const commune = document.getElementById('new-child-commune').value || 'Lũng Pán';
-            const need = document.getElementById('new-child-need').value.trim() || 'Cơm ăn & Áo ấm đến trường';
-            const goal = parseInt(document.getElementById('new-child-goal').value, 10) || 1500000;
-            const story = document.getElementById('new-child-story').value.trim() || 'Hoàn cảnh khó khăn tại vùng cao Thông Nông, Cao Bằng, cần hỗ trợ cơm trưa và áo ấm đi học.';
-
             if (!name) {
-                showToast('Vui lòng nhập họ tên em nhỏ');
-                document.getElementById('new-child-name').focus();
+                showToast('Vui lòng nhập họ và tên em nhỏ');
                 return;
             }
+            const age = parseInt(document.getElementById('new-child-age').value, 10) || 8;
+            const ethnic = document.getElementById('new-child-ethnic').value.trim() || 'Dân tộc Mông';
+            const commune = document.getElementById('new-child-commune').value.trim() || 'Lũng Pán';
+            const need = document.getElementById('new-child-need').value.trim() || 'Cơm ăn & Áo ấm đến trường';
+            const goal = parseInt(document.getElementById('new-child-goal').value, 10) || 1500000;
+            const story = document.getElementById('new-child-story').value.trim() || 'Hoàn cảnh khó khăn tại vùng cao Thông Nông, Cao Bằng, rất cần cơm ăn bán trú và áo ấm đến trường.';
 
             const newChild = {
                 id: 'tn-' + Date.now(),
@@ -2190,19 +2245,42 @@
             pendingNewChildGallery = [];
             document.getElementById('new-child-name').value = '';
             document.getElementById('new-child-story').value = '';
-            const countEl = document.getElementById('new-child-gallery-count');
-            if (countEl) countEl.textContent = 'Ảnh thông tin kèm theo: 0 ảnh';
             document.getElementById('new-child-avatar-preview').src = makeChildAvatar('#FAE5D8', '#E06D3B', 'Mới');
+            renderNewChildGalleryPreview();
 
             await saveState();
             renderChildrenList();
             renderAdminChildrenList();
-            showToast('Đã thêm hồ sơ em ' + name + ' lên ứng dụng!');
+            showToast('Đã thêm hồ sơ em ' + name + ' vào danh sách!');
         };
 
-        window.deleteAdminChild = async function(id) {
-            if (!isAdminLoggedIn) return;
-            appState.children = (appState.children || []).filter(function(c) { return c.id !== id; });
+        function renderAdminChildrenList() {
+            const container = document.getElementById('admin-children-list');
+            const countLabel = document.getElementById('admin-kids-count-label');
+            if (countLabel) countLabel.textContent = (appState.children || []).length;
+            if (!container) return;
+
+            container.innerHTML = (appState.children || []).map(function(c) {
+                const photoCount = (c.gallery || []).length;
+                return '<div class="bg-cream rounded-2xl p-2.5 border border-mountain-100 space-y-2">' +
+                    '<div class="flex items-center gap-2.5">' +
+                        '<img src="' + c.avatar + '" class="w-11 h-11 rounded-full object-cover border border-terracotta-300 shrink-0">' +
+                        '<div class="flex-1 min-w-0">' +
+                            '<p class="font-extrabold text-xs text-mountain-900 truncate">' + c.name + ' (' + c.age + 't) • ' + c.commune + '</p>' +
+                            '<p class="text-[10px] text-mountain-600 truncate">' + c.ethnic + ' • ' + c.need + '</p>' +
+                            '<p class="text-[10px] text-terracotta-700 font-semibold">' + photoCount + ' ảnh thông tin • Quỹ: ' + formatVND(c.raised) + '/' + formatVND(c.goal) + '</p>' +
+                        '</div>' +
+                    '</div>' +
+                    '<div class="flex gap-1.5">' +
+                        '<button type="button" onclick="openAdminEditChildModal(\'' + c.id + '\')" class="flex-1 py-1.5 rounded-xl bg-mountain-800 text-white text-[10px] font-bold">✏️ Sửa Thông Tin & Ảnh</button>' +
+                        '<button type="button" onclick="deleteAdminChild(\'' + c.id + '\')" class="px-2.5 py-1.5 rounded-xl bg-red-50 text-red-600 text-[10px] font-bold">Xóa</button>' +
+                    '</div>' +
+                '</div>';
+            }).join('');
+        }
+
+        window.deleteAdminChild = async function(childId) {
+            appState.children = (appState.children || []).filter(function(c) { return c.id !== childId; });
             await saveState();
             renderChildrenList();
             renderAdminChildrenList();
@@ -2214,11 +2292,8 @@
             if (!child) return;
 
             document.getElementById('edit-child-id-input').value = child.id;
-            document.getElementById('edit-child-modal-subtitle').textContent = 'Hồ sơ: ' + child.name + ' • Xã ' + child.commune;
-            editingChildAvatarTemp = child.avatar;
-            editingChildGalleryTemp = Array.isArray(child.gallery) ? child.gallery.slice() : [];
-
-            document.getElementById('edit-child-avatar-preview').src = editingChildAvatarTemp;
+            document.getElementById('edit-child-subtitle').textContent = child.name + ' • ' + child.commune;
+            document.getElementById('edit-child-avatar-preview').src = child.avatar;
             document.getElementById('edit-child-name-input').value = child.name;
             document.getElementById('edit-child-age-input').value = child.age;
             document.getElementById('edit-child-ethnic-input').value = child.ethnic;
@@ -2227,7 +2302,10 @@
             document.getElementById('edit-child-goal-input').value = child.goal;
             document.getElementById('edit-child-story-input').value = child.story;
 
+            editingChildAvatarTemp = child.avatar;
+            editingChildGalleryTemp = (child.gallery || []).slice();
             renderEditChildGalleryGrid();
+
             const modal = document.getElementById('admin-edit-child-modal');
             modal.classList.remove('hidden');
             modal.style.display = 'flex';
