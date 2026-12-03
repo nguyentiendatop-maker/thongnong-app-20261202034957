@@ -1117,7 +1117,7 @@
         let editingChildGalleryTemp = [];
 
         function saveState(skipCloudPush) {
-            appState.updatedAt = Date.now();
+            appState.updatedAt = Math.max(Date.now(), Number(appState.updatedAt || 0) + 1);
             try {
                 localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
             } catch (e) {
@@ -2268,14 +2268,20 @@
         }
 
         // ==================== REAL-TIME CLOUD SYNC (LAPTOP <-> MOBILE) ====================
-        const SYNC_ROOM_STORAGE_KEY = 'nang_am_thong_nong_room_v1';
-        let syncRoomId = localStorage.getItem(SYNC_ROOM_STORAGE_KEY) || 'thong-nong-cao-bang-2026';
+        const SYNC_ROOM_STORAGE_KEY = 'nang_am_thong_nong_room_v2';
+        const SYNC_CLIENT_ID_KEY = 'nang_am_thong_nong_client_id_v1';
+        let syncRoomId = localStorage.getItem(SYNC_ROOM_STORAGE_KEY) || 'thong-nong-sync-v8-8f31c4a7b6e2d901';
+        let syncClientId = localStorage.getItem(SYNC_CLIENT_ID_KEY);
+        if (!syncClientId) {
+            syncClientId = 'device-' + Math.random().toString(36).slice(2);
+            localStorage.setItem(SYNC_CLIENT_ID_KEY, syncClientId);
+        }
         let cloudSyncTimer = null;
         let isSyncingNow = false;
-        let lastSyncedUpdatedAt = Number(appState.updatedAt || 0);
+        let lastSyncedUpdatedAt = 0;
 
         function getCloudEndpoint() {
-            return 'https://kvdb.io/A2x9kPqL7mN4vR8wT1yZ6c/' + encodeURIComponent(syncRoomId);
+            return 'https://ntfy.sh/' + encodeURIComponent(syncRoomId);
         }
 
         function updateSyncStatusUI(text, colorClass, dotClass) {
@@ -2302,6 +2308,10 @@
         function buildCompactSyncPayload(stateObj) {
             const clone = JSON.parse(JSON.stringify(stateObj));
             clone.updatedAt = Number(stateObj.updatedAt || Date.now());
+            clone.sender = syncClientId;
+            delete clone.masterEmail;
+            delete clone.masterPassHash;
+            delete clone.coAdmins;
             if (clone.banner && clone.banner.imageUrl && clone.banner.imageUrl.length > 220000) {
                 clone.banner.imageUrl = clone.banner.imageUrl.slice(0, 220000);
             }
@@ -2325,56 +2335,102 @@
                 const payload = buildCompactSyncPayload(stateObj);
                 const res = await fetch(getCloudEndpoint(), {
                     method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify(payload)
                 });
                 if (res.ok) {
                     lastSyncedUpdatedAt = payload.updatedAt;
-                    updateSyncStatusUI('Đã đồng bộ 2 thiết bị • Cao Bằng', 'text-forest-600', 'bg-forest-500 animate-pulse');
+                    updateSyncStatusUI('Đã đồng bộ • ntfy công khai (lưu có hạn)', 'text-forest-600', 'bg-forest-500 animate-pulse');
                     return true;
                 }
                 throw new Error('HTTP ' + res.status);
             } catch (err) {
-                updateSyncStatusUI('Lưu trên máy (Chạm đồng bộ lại)', 'text-amber-700', 'bg-amber-500');
+                updateSyncStatusUI('Lưu trên máy • Không kết nối được Cloud', 'text-amber-700', 'bg-amber-500');
                 return false;
             }
+        }
+
+        async function unpackNtfyState(packet) {
+            if (!packet || !packet.message) return null;
+            if (packet.attachment && packet.attachment.url) {
+                try {
+                    const res = await fetch(packet.attachment.url, { cache: 'no-store' });
+                    if (!res.ok) return null;
+                    return await res.json();
+                } catch (err) {
+                    return null;
+                }
+            }
+            try {
+                return JSON.parse(packet.message);
+            } catch (err) {
+                return null;
+            }
+        }
+
+        function applyCloudState(remoteData, forceApply) {
+            if (!remoteData || !remoteData.banner || remoteData.sender === syncClientId) return false;
+            const remoteTime = Number(remoteData.updatedAt || 0);
+            const localTime = Number(appState.updatedAt || 0);
+            if (forceApply || remoteTime > localTime) {
+                const localAdmin = {
+                    masterEmail: appState.masterEmail || DEFAULT_MASTER_EMAIL,
+                    masterPassHash: appState.masterPassHash || DEFAULT_MASTER_PASS_HASH,
+                    coAdmins: appState.coAdmins || []
+                };
+                appState = Object.assign({}, defaultState, remoteData, localAdmin);
+                appState.updatedAt = remoteTime || Date.now();
+                lastSyncedUpdatedAt = appState.updatedAt;
+                try {
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+                } catch (e) {
+                    showToast('Bộ nhớ trình duyệt gần đầy; một số ảnh chưa được lưu.');
+                }
+                renderAll();
+                updateSyncStatusUI('Đã nhận dữ liệu mới • ntfy công khai', 'text-forest-600', 'bg-forest-500 animate-pulse');
+                return true;
+            }
+            return false;
+        }
+
+        async function readLatestCloudState() {
+            const res = await fetch(getCloudEndpoint() + '/json?poll=1&since=all', {
+                cache: 'no-store'
+            });
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            const text = await res.text();
+            const lines = text.trim().split('\n');
+            for (let i = lines.length - 1; i >= 0; i--) {
+                if (!lines[i]) continue;
+                try {
+                    const remoteData = await unpackNtfyState(JSON.parse(lines[i]));
+                    if (remoteData && remoteData.banner && remoteData.updatedAt) return remoteData;
+                } catch (err) {}
+            }
+            return null;
         }
 
         async function pullStateFromCloud(forceApply) {
             if (isSyncingNow) return false;
             isSyncingNow = true;
             try {
-                const res = await fetch(getCloudEndpoint() + '?t=' + Date.now(), {
-                    method: 'GET',
-                    cache: 'no-store'
-                });
-                if (res.status === 404) {
-                    isSyncingNow = false;
-                    await pushStateToCloud(appState, true);
-                    return true;
-                }
-                if (!res.ok) throw new Error('HTTP ' + res.status);
-                const remoteData = await res.json();
-                if (remoteData && typeof remoteData === 'object' && remoteData.banner) {
-                    const remoteTime = Number(remoteData.updatedAt || 0);
-                    const localTime = Number(appState.updatedAt || 0);
-                    if (forceApply || remoteTime > localTime) {
-                        appState = Object.assign({}, defaultState, remoteData);
-                        appState.updatedAt = remoteTime || Date.now();
-                        lastSyncedUpdatedAt = appState.updatedAt;
-                        try {
-                            localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
-                        } catch (e) {}
-                        renderAll();
-                        updateSyncStatusUI('Đã nhận dữ liệu mới • Cao Bằng', 'text-forest-600', 'bg-forest-500 animate-pulse');
-                        return true;
-                    } else if (localTime > remoteTime && localTime > lastSyncedUpdatedAt) {
-                        isSyncingNow = false;
-                        await pushStateToCloud(appState, true);
-                        return true;
+                const remoteData = await readLatestCloudState();
+                if (!remoteData) {
+                    if (lastSyncedUpdatedAt === 0) {
+                        return await pushStateToCloud(appState, true);
                     }
+                    updateSyncStatusUI('Chưa có dữ liệu Cloud mới • Lưu cục bộ vẫn an toàn', 'text-amber-700', 'bg-amber-500');
+                    return false;
                 }
-                updateSyncStatusUI('Đã đồng bộ 2 thiết bị • Cao Bằng', 'text-forest-600', 'bg-forest-500 animate-pulse');
+                const remoteTime = Number(remoteData.updatedAt || 0);
+                const localTime = Number(appState.updatedAt || 0);
+                if (forceApply || remoteTime > localTime) {
+                    return applyCloudState(remoteData, true);
+                }
+                if (localTime > remoteTime && localTime > lastSyncedUpdatedAt) {
+                    return await pushStateToCloud(appState, true);
+                }
+                lastSyncedUpdatedAt = Math.max(lastSyncedUpdatedAt, remoteTime);
+                updateSyncStatusUI('Đã đồng bộ • ntfy công khai (lưu có hạn)', 'text-forest-600', 'bg-forest-500 animate-pulse');
                 return true;
             } catch (err) {
                 updateSyncStatusUI('Chế độ ngoại tuyến • Cao Bằng', 'text-mountain-600', 'bg-stone-400');
@@ -2413,6 +2469,7 @@
             }
             syncRoomId = val;
             localStorage.setItem(SYNC_ROOM_STORAGE_KEY, syncRoomId);
+            lastSyncedUpdatedAt = 0;
             updateSyncStatusUI('Đang kết nối phòng ' + syncRoomId + '...', 'text-amber-600', 'bg-amber-500 animate-ping');
             pullStateFromCloud(true).then(function() {
                 showToast('Đã chuyển sang mã phòng đồng bộ: ' + syncRoomId);
@@ -2421,12 +2478,12 @@
 
         window.forceSyncNow = async function() {
             updateSyncStatusUI('Đang đồng bộ 2 chiều...', 'text-amber-600', 'bg-amber-500 animate-ping');
-            await pullStateFromCloud(false);
-            showToast('Đã kiểm tra và đồng bộ dữ liệu giữa Laptop & Điện thoại!');
+            const ok = await pullStateFromCloud(false);
+            showToast(ok ? 'Đã kiểm tra đồng bộ giữa Laptop & Điện thoại!' : 'Chưa đồng bộ được; dữ liệu cục bộ vẫn được giữ.');
         };
 
         window.forcePushCloudNow = async function() {
-            appState.updatedAt = Date.now();
+            appState.updatedAt = Math.max(Date.now(), Number(appState.updatedAt || 0) + 1);
             saveState(true);
             const ok = await pushStateToCloud(appState, false);
             if (ok) {
@@ -2442,7 +2499,7 @@
             if (ok) {
                 showToast('⬇️ Đã cập nhật dữ liệu mới nhất từ thiết bị kia!');
             } else {
-                showToast('Chưa tìm thấy dữ liệu mới trên Cloud.');
+                showToast('Chưa lấy được dữ liệu Cloud; dữ liệu trên máy vẫn được giữ.');
             }
         };
 
